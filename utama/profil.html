@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Profil Saya — TeensGoGreen</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #FDFEFC;
+      --surface: #ffffff;
+      --green: #5E8B77;
+      --green-dim: #4A6D5F;
+      --green-light: rgba(94,139,119,0.13);
+      --green-glow: rgba(94,139,119,0.25);
+      --text: #2D433A;
+      --muted: #5D7A6F;
+      --subtle: #94B0A5;
+      --accent: #F2F8F5;
+      --accent-soft: #E1EEE8;
+      --border: rgba(94,139,119,0.15);
+      --gold: #C9922A;
+      --gold-light: rgba(201,146,42,0.12);
+      --red: #e05252;
+      --shadow: 0 8px 40px rgba(45,67,58,0.09);
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ─── TOAST ─────────────────────────────────── */
+    #toast-box {
+      position:fixed; top:20px; right:20px; z-index:9999;
+      display:flex; flex-direction:column; gap:10px;
+    }
+    .toast {
+      display:flex; align-items:center; gap:10px;
+      background:#fff; border:1.5px solid var(--border);
+      border-radius:14px; padding:13px 16px;
+      box-shadow:var(--shadow); font-size:13.5px; font-weight:600;
+      animation:slideRight .3s ease;
+    }
+    .toast.success { border-left:4px solid var(--green); }
+    .toast.error   { border-left:4px solid var(--red); }
+    @keyframes slideRight {
+      from { opacity:0; transform:translateX(20px); }
+      to   { opacity:1; transform:translateX(0); }
+    }
+
+    /* ─── NAV ────────────────────────────────────── */
+    nav {
+      position:sticky; top:0; z-index:100;
+      background:rgba(253,254,252,.92);
+      backdrop-filter:blur(16px);
+      border-bottom:1px solid var(--border);
+      padding:0 clamp(16px,4vw,48px);
+    }
+    .nav-inner {
+      max-width:1100px; margin:0 auto;
+      display:flex; align-items:center; justify-content:space-between;
+      height:62px;
+    }
+    .nav-logo {
+      display:flex; align-items:center; gap:8px;
+      text-decoration:none; font-weight:800; font-size:1.05rem; color:var(--text);
+    }
+    .nav-logo span { color:var(--green); }
+    .nav-badge-pill {
+      background:var(--green-light); color:var(--green);
+      font-size:9px; font-weight:800; padding:2px 8px;
+      border-radius:99px; letter-spacing:.05em;
+    }
+    .nav-back {
+      display:flex; align-items:center; gap:7px;
+      background:var(--accent); border:1.5px solid var(--border);
+      color:var(--text); font-weight:700; font-size:13px;
+      padding:8px 16px; border-radius:10px; text-decoration:none;
+      transition:all .2s;
+    }
+    .nav-back:hover { background:var(--accent-soft); }
+
+    /* ─── HERO BANNER ────────────────────────────── */
+    .hero-banner {
+      background: linear-gradient(135deg, #3a6b57 0%, #5E8B77 50%, #7aab92 100%);
+      padding: 48px clamp(16px,4vw,48px) 0;
+      position:relative; overflow:hidden;
+    }
+    .hero-banner::before {
+      content:'';
+      position:absolute; inset:0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-deco {
+      position:absolute; border-radius:50%;
+      background:rgba(255,255,255,0.06);
+      pointer-events:none;
+    }
+    .hero-deco-1 { width:300px; height:300px; top:-80px; right:-60px; }
+    .hero-deco-2 { width:180px; height:180px; bottom:20px; left:30%; }
+
+    .hero-inner {
+      max-width:1100px; margin:0 auto;
+      display:flex; align-items:flex-end; gap:32px;
+      position:relative; z-index:1;
+    }
+
+    /* AVATAR */
+    .avatar-wrap {
+      position:relative; flex-shrink:0;
+      margin-bottom: 20px;
+    }
+    .avatar {
+  width:110px; height:110px;
+  border-radius:50%;
+  border:4px solid #fff;
+  background: var(--green);
+  display:flex; align-items:center; justify-content:center;
+  font-size:42px;
+  font-weight:800;
+  color:#fff;
+  box-shadow: 0 8px 32px rgba(0,0,0,.25);
+  cursor:pointer; transition:transform .2s;
+  position:relative; overflow:hidden;
+}
+    .avatar:hover { transform:scale(1.04); }
+    .avatar-edit {
+      position:absolute; bottom:0; right:0;
+      background:var(--green); color:#fff;
+      width:30px; height:30px; border-radius:50%;
+      border:2.5px solid #fff;
+      display:flex; align-items:center; justify-content:center;
+      font-size:13px; cursor:pointer;
+      box-shadow:0 2px 8px rgba(0,0,0,.2);
+    }
+    #avatar-img {
+  position:absolute;
+  top:0; left:0;
+  width:100%; height:100%;
+  object-fit:cover;
+  border-radius:50%;
+  display:none;
+}
+    #avatar-input { display:none; }
+
+    /* HERO INFO */
+    .hero-info { flex:1; padding-bottom:20px; }
+    .hero-name {
+      font-family:'Playfair Display', serif;
+      font-size:clamp(1.6rem, 4vw, 2.2rem);
+      font-weight:900; color:#fff;
+      line-height:1.2; margin-bottom:6px;
+    }
+    .hero-sub {
+      font-size:14px; color:rgba(255,255,255,.75);
+      display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+    }
+    .hero-sub span { display:flex; align-items:center; gap:5px; }
+    .rank-chip {
+      background:rgba(255,255,255,.18);
+      backdrop-filter:blur(8px);
+      border:1px solid rgba(255,255,255,.3);
+      color:#fff; font-weight:800; font-size:12px;
+      padding:4px 12px; border-radius:99px;
+      display:inline-flex; align-items:center; gap:5px;
+      margin-top:10px;
+    }
+
+    /* ─── MAIN LAYOUT ────────────────────────────── */
+    .page-wrap {
+      max-width:1100px; margin:0 auto;
+      padding:48px clamp(16px,4vw,48px) 60px;
+      display:grid;
+      grid-template-columns:300px 1fr;
+      gap:24px;
+      align-items:start;
+    }
+
+    /* ─── CARD ───────────────────────────────────── */
+    .card {
+      background:#fff;
+      border:1.5px solid var(--border);
+      border-radius:20px;
+      padding:24px;
+      box-shadow:var(--shadow);
+    }
+    .card-title {
+      font-weight:800; font-size:14px;
+      color:var(--muted);
+      text-transform:uppercase; letter-spacing:.07em;
+      margin-bottom:18px;
+      display:flex; align-items:center; gap:8px;
+    }
+    .card-title::before {
+      content:''; display:block;
+      width:3px; height:14px;
+      background:var(--green); border-radius:99px;
+    }
+
+    /* ─── SIDEBAR ────────────────────────────────── */
+    .sidebar { display:flex; flex-direction:column; gap:20px; }
+
+    /* STATS GRID */
+    .stats-grid {
+      display:grid; grid-template-columns:1fr 1fr;
+      gap:10px;
+    }
+    .stat-box {
+      background:var(--accent);
+      border:1.5px solid var(--border);
+      border-radius:14px; padding:14px;
+      text-align:center;
+    }
+    .stat-box-num {
+      font-family:'Playfair Display', serif;
+      font-size:1.7rem; font-weight:900;
+      color:var(--green); line-height:1;
+    }
+    .stat-box-lbl {
+      font-size:11px; font-weight:700;
+      color:var(--muted); margin-top:4px;
+    }
+
+    /* RANK PROGRESS */
+    .rank-wrap { margin-top:4px; }
+    .rank-row {
+      display:flex; justify-content:space-between;
+      align-items:center; margin-bottom:8px;
+    }
+    .rank-name { font-weight:800; font-size:14px; color:var(--text); }
+    .rank-poin { font-size:12px; color:var(--muted); }
+    .rank-bar {
+      height:8px; background:var(--accent-soft);
+      border-radius:99px; overflow:hidden;
+    }
+    .rank-bar-fill {
+      height:100%; background:linear-gradient(90deg, var(--green), #7aab92);
+      border-radius:99px;
+      transition:width 1s cubic-bezier(.34,1.56,.64,1);
+    }
+    .rank-next {
+      display:flex; justify-content:space-between;
+      font-size:11px; color:var(--muted); margin-top:6px;
+    }
+
+    /* INFO FIELDS */
+    .info-field {
+      display:flex; align-items:flex-start; gap:12px;
+      padding:13px 0;
+      border-bottom:1px solid var(--border);
+    }
+    .info-field:last-child { border-bottom:none; padding-bottom:0; }
+    .info-icon {
+      width:34px; height:34px; border-radius:10px;
+      background:var(--green-light);
+      display:flex; align-items:center; justify-content:center;
+      font-size:16px; flex-shrink:0;
+    }
+    .info-content { flex:1; }
+    .info-label { font-size:11px; font-weight:700; color:var(--muted); margin-bottom:2px; }
+    .info-value { font-size:14px; font-weight:600; color:var(--text); }
+    .info-edit {
+      background:none; border:none; color:var(--muted);
+      cursor:pointer; font-size:16px; padding:4px;
+      border-radius:8px; transition:all .15s;
+      flex-shrink:0;
+    }
+    .info-edit:hover { background:var(--accent); color:var(--green); }
+
+    /* ─── MAIN CONTENT ───────────────────────────── */
+    .main-content { display:flex; flex-direction:column; gap:20px; }
+
+    /* TABS */
+    .tab-bar {
+      display:flex; background:var(--accent);
+      border-radius:14px; padding:4px; gap:4px;
+    }
+    .tab-btn {
+      flex:1; padding:10px 8px; border:none;
+      border-radius:10px; background:transparent;
+      font-family:'DM Sans', sans-serif;
+      font-weight:700; font-size:13px; color:var(--muted);
+      cursor:pointer; transition:all .2s;
+      display:flex; align-items:center; justify-content:center; gap:6px;
+    }
+    .tab-btn.active {
+      background:#fff; color:var(--green);
+      box-shadow:0 2px 10px rgba(94,139,119,.15);
+    }
+
+    /* BADGE GRID */
+    .badge-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fill, minmax(130px,1fr));
+      gap:12px;
+    }
+    .badge-item {
+      background:var(--accent);
+      border:1.5px solid var(--border);
+      border-radius:16px; padding:18px 12px;
+      text-align:center; transition:all .2s;
+      cursor:default;
+      position:relative;
+    }
+    .badge-item:hover { transform:translateY(-3px); box-shadow:0 8px 24px var(--green-glow); }
+    .badge-item.locked {
+      opacity:.4; filter:grayscale(1);
+    }
+    .badge-item.new-badge::after {
+      content:'NEW';
+      position:absolute; top:8px; right:8px;
+      background:var(--green); color:#fff;
+      font-size:8px; font-weight:900;
+      padding:2px 6px; border-radius:99px;
+      letter-spacing:.06em;
+    }
+    .badge-emoji { font-size:36px; margin-bottom:8px; }
+    .badge-name { font-size:12px; font-weight:700; color:var(--text); }
+    .badge-prog { font-size:10.5px; color:var(--muted); margin-top:3px; }
+    .badge-poin {
+      background:var(--gold-light); color:var(--gold);
+      font-size:10px; font-weight:800;
+      padding:3px 8px; border-radius:99px;
+      display:inline-block; margin-top:8px;
+    }
+
+    /* AKTIVITAS / TIMELINE */
+    .timeline { display:flex; flex-direction:column; gap:0; }
+    .tl-item {
+      display:flex; gap:14px;
+      padding:14px 0;
+      border-bottom:1px solid var(--border);
+      animation:fadeUp .4s ease both;
+    }
+    .tl-item:last-child { border-bottom:none; }
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(10px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+    .tl-icon {
+      width:38px; height:38px;
+      background:var(--green-light); border-radius:12px;
+      display:flex; align-items:center; justify-content:center;
+      font-size:18px; flex-shrink:0;
+    }
+    .tl-body { flex:1; }
+    .tl-title { font-size:13.5px; font-weight:700; color:var(--text); }
+    .tl-time { font-size:11px; color:var(--muted); margin-top:3px; }
+    .tl-empty {
+      text-align:center; padding:40px 20px; color:var(--muted);
+    }
+    .tl-empty-icon { font-size:40px; margin-bottom:10px; }
+
+    /* PROGRAM PROGRESS */
+    .prog-list { display:flex; flex-direction:column; gap:12px; }
+    .prog-item {
+      background:var(--accent);
+      border:1.5px solid var(--border);
+      border-radius:16px; padding:16px 18px;
+      display:flex; align-items:center; gap:14px;
+      transition:all .2s;
+    }
+    .prog-item:hover { border-color:var(--green); }
+    .prog-item-icon {
+      width:44px; height:44px;
+      background:#fff; border-radius:12px;
+      display:flex; align-items:center; justify-content:center;
+      font-size:22px; flex-shrink:0;
+      box-shadow:0 2px 8px var(--green-glow);
+    }
+    .prog-item-info { flex:1; }
+    .prog-item-name { font-weight:800; font-size:14px; color:var(--text); margin-bottom:6px; }
+    .prog-bar { height:6px; background:var(--accent-soft); border-radius:99px; overflow:hidden; }
+    .prog-bar-fill { height:100%; border-radius:99px; background:linear-gradient(90deg,var(--green),#7aab92); transition:width .8s ease; }
+    .prog-item-pct { font-size:13px; font-weight:800; color:var(--green); }
+
+    /* EDIT MODAL */
+    .modal-bg {
+      position:fixed; inset:0;
+      background:rgba(0,0,0,.4);
+      backdrop-filter:blur(6px);
+      display:none; align-items:center; justify-content:center;
+      z-index:9000; padding:20px;
+    }
+    .modal-bg.open { display:flex; }
+    .modal-box {
+      background:#fff; border-radius:22px;
+      padding:32px; width:100%; max-width:440px;
+      box-shadow:0 24px 60px rgba(0,0,0,.2);
+      animation:popIn .3s ease;
+      position:relative;
+    }
+    @keyframes popIn {
+      from { opacity:0; transform:scale(.94) translateY(10px); }
+      to   { opacity:1; transform:scale(1) translateY(0); }
+    }
+    .modal-title {
+      font-family:'Playfair Display', serif;
+      font-size:1.2rem; font-weight:900;
+      color:var(--text); margin-bottom:20px;
+    }
+    .modal-close {
+      position:absolute; top:16px; right:16px;
+      background:var(--accent); border:none;
+      width:32px; height:32px; border-radius:50%;
+      cursor:pointer; font-size:14px; color:var(--muted);
+      display:flex; align-items:center; justify-content:center;
+    }
+    .modal-close:hover { background:var(--accent-soft); }
+    .field-group { margin-bottom:16px; }
+    .field-group label {
+      display:block; font-size:12px; font-weight:700;
+      color:var(--muted); margin-bottom:6px;
+    }
+    .field-group input, .field-group select {
+      width:100%; padding:11px 14px;
+      background:var(--accent); border:1.5px solid var(--border);
+      border-radius:12px; font-family:'DM Sans',sans-serif;
+      font-size:14px; color:var(--text); outline:none;
+      transition:border-color .2s;
+    }
+    .field-group input:focus, .field-group select:focus { border-color:var(--green); }
+
+    /* BTN */
+    .btn-green {
+      width:100%; padding:13px;
+      background:var(--green); color:#fff;
+      border:none; border-radius:13px;
+      font-family:'DM Sans',sans-serif;
+      font-weight:800; font-size:14px;
+      cursor:pointer; transition:all .2s;
+      display:flex; align-items:center; justify-content:center; gap:8px;
+    }
+    .btn-green:hover { background:var(--green-dim); transform:translateY(-1px); }
+
+    .btn-ghost {
+      width:100%; padding:13px;
+      background:transparent; color:var(--muted);
+      border:1.5px solid var(--border);
+      border-radius:13px;
+      font-family:'DM Sans',sans-serif;
+      font-weight:700; font-size:14px;
+      cursor:pointer; transition:all .2s; margin-top:8px;
+    }
+    .btn-ghost:hover { background:var(--accent); color:var(--text); }
+
+    /* LOGOUT BTN */
+    .btn-logout {
+      width:100%; padding:12px;
+      background:transparent; color:#e05252;
+      border:1.5px solid rgba(224,82,82,.25);
+      border-radius:13px;
+      font-family:'DM Sans',sans-serif;
+      font-weight:700; font-size:13.5px;
+      cursor:pointer; transition:all .2s;
+      display:flex; align-items:center; justify-content:center; gap:8px;
+    }
+    .btn-logout:hover { background:rgba(224,82,82,.06); }
+
+    /* POIN CHIP */
+    .poin-chip {
+      display:inline-flex; align-items:center; gap:6px;
+      background:var(--gold-light);
+      border:1.5px solid rgba(201,146,42,.2);
+      color:var(--gold); font-weight:800; font-size:13px;
+      padding:6px 14px; border-radius:99px;
+    }
+
+    /* EMPTY STATE */
+    .empty-state {
+      text-align:center; padding:40px 20px;
+      color:var(--muted);
+    }
+    .empty-state-icon { font-size:48px; margin-bottom:12px; }
+    .empty-state p { font-size:14px; line-height:1.6; }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .page-wrap {
+        grid-template-columns:1fr;
+        padding-top:24px;
+      }
+      .hero-inner { flex-direction:column; align-items:flex-start; gap:16px; }
+      .avatar-wrap { margin-bottom:-20px; }
+      .avatar { width:80px; height:80px; font-size:32px; }
+      .tab-btn span.tab-label { display:none; }
+    }
+
+    /* LOADING SKELETON */
+    .skeleton {
+      background:linear-gradient(90deg, var(--accent) 25%, var(--accent-soft) 50%, var(--accent) 75%);
+      background-size:200% 100%;
+      animation:shimmer 1.5s infinite;
+      border-radius:8px;
+    }
+    @keyframes shimmer {
+      0%   { background-position:200% 0; }
+      100% { background-position:-200% 0; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="toast-box"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="home.html" class="nav-logo">
+      🌿 Teens<span>GoGreen</span>
+      <span class="nav-badge-pill">Indonesia</span>
+    </a>
+    <a href="home.html" class="nav-back">← Beranda</a>
+  </div>
+</nav>
+
+<!-- HERO BANNER -->
+<div class="hero-banner">
+  <div class="hero-deco hero-deco-1"></div>
+  <div class="hero-deco hero-deco-2"></div>
+  <div class="hero-inner">
+    <div class="avatar-wrap">
+      <!-- SESUDAH -->
+<div class="avatar" onclick="document.getElementById('avatar-input').click()" title="Ganti foto">
+  <img id="avatar-img" src="" alt="Foto Profil"/>
+  <span id="avatar-emoji" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);line-height:1"></span>
+      </div>
+      <div class="avatar-edit" onclick="document.getElementById('avatar-input').click()">✏️</div>
+      <input type="file" id="avatar-input" accept="image/*" onchange="handleAvatarChange(event)"/>
+    </div>
+    <div class="hero-info">
+      <div class="hero-name" id="hero-name">Loading...</div>
+      <div class="hero-sub">
+        <span>🏫 <span id="hero-sekolah">—</span></span>
+        <span>📍 <span id="hero-kota">—</span></span>
+        <span>✉️ <span id="hero-email">—</span></span>
+      </div>
+      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:12px;">
+        <div class="rank-chip" id="hero-rank">🌱 Pemula Hijau</div>
+        <div class="poin-chip" id="hero-poin">⭐ 0 Poin</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="page-wrap">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <!-- STATS -->
+    <div class="card">
+      <div class="card-title">📊 Statistik</div>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-box-num" id="stat-badge">0</div>
+          <div class="stat-box-lbl">Badge</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-box-num" id="stat-poin">0</div>
+          <div class="stat-box-lbl">Poin</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-box-num" id="stat-prog">0</div>
+          <div class="stat-box-lbl">Program</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-box-num" id="stat-hari">—</div>
+          <div class="stat-box-lbl">Hari Bergabung</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RANK PROGRESS -->
+    <div class="card">
+      <div class="card-title">🏆 Rank Kamu</div>
+      <div class="rank-wrap">
+        <div class="rank-row">
+          <div class="rank-name" id="rank-name">🌱 Pemula Hijau</div>
+          <div class="rank-poin" id="rank-poin-label">0 / 10 poin</div>
+        </div>
+        <div class="rank-bar">
+          <div class="rank-bar-fill" id="rank-bar-fill" style="width:0%"></div>
+        </div>
+        <div class="rank-next">
+          <span>Sekarang</span>
+          <span id="rank-next-label">🌿 Relawan Aktif →</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- INFO -->
+    <div class="card">
+      <div class="card-title">👤 Info Akun</div>
+      <div class="info-field">
+        <div class="info-icon">🏫</div>
+        <div class="info-content">
+          <div class="info-label">Sekolah</div>
+          <div class="info-value" id="info-sekolah">—</div>
+        </div>
+        <button class="info-edit" onclick="openEdit()" title="Edit">✏️</button>
+      </div>
+      <div class="info-field">
+        <div class="info-icon">📍</div>
+        <div class="info-content">
+          <div class="info-label">Kota</div>
+          <div class="info-value" id="info-kota">—</div>
+        </div>
+      </div>
+      <div class="info-field">
+        <div class="info-icon">✉️</div>
+        <div class="info-content">
+          <div class="info-label">Email</div>
+          <div class="info-value" id="info-email" style="word-break:break-all">—</div>
+        </div>
+      </div>
+      <div style="margin-top:16px; display:flex; flex-direction:column; gap:8px;">
+        <button class="btn-green" onclick="openEdit()">✏️ Edit Profil</button>
+        <button class="btn-logout" onclick="doLogout()">🚪 Keluar Akun</button>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+
+    <!-- TAB BAR -->
+    <div class="card" style="padding:6px">
+      <div class="tab-bar">
+        <button class="tab-btn active" onclick="switchTab('badge',this)">🏅 <span class="tab-label">Badge</span></button>
+        <button class="tab-btn" onclick="switchTab('program',this)">🌿 <span class="tab-label">Program</span></button>
+        <button class="tab-btn" onclick="switchTab('aktivitas',this)">📋 <span class="tab-label">Aktivitas</span></button>
+      </div>
+    </div>
+
+    <!-- TAB: BADGE -->
+    <div class="card" id="tab-badge">
+      <div class="card-title">🏅 Koleksi Badge</div>
+      <div id="badge-grid-main" class="badge-grid"></div>
+    </div>
+
+    <!-- TAB: PROGRAM -->
+    <div class="card" id="tab-program" style="display:none">
+      <div class="card-title">🌿 Program Diikuti</div>
+      <div id="prog-list-main" class="prog-list"></div>
+    </div>
+
+    <!-- TAB: AKTIVITAS -->
+    <div class="card" id="tab-aktivitas" style="display:none">
+      <div class="card-title">📋 Riwayat Aktivitas</div>
+      <div id="timeline-main" class="timeline"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- EDIT MODAL -->
+<div class="modal-bg" id="modal-edit">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeEdit()">✕</button>
+    <div class="modal-title">✏️ Edit Profil</div>
+    <div class="field-group">
+      <label>Nama Lengkap</label>
+      <input type="text" id="edit-nama" placeholder="Nama kamu"/>
+    </div>
+    <div class="field-group">
+      <label>Nama Sekolah</label>
+      <input type="text" id="edit-sekolah" placeholder="SMAN 1 Bandung"/>
+    </div>
+    <div class="field-group">
+      <label>Kota</label>
+      <select id="edit-kota">
+        <option value="">Pilih kota...</option>
+        <option>Bandung</option><option>Jakarta</option><option>Surabaya</option>
+        <option>Medan</option><option>Makassar</option><option>Semarang</option>
+        <option>Yogyakarta</option><option>Palembang</option><option>Depok</option>
+        <option>Tangerang</option><option>Bekasi</option><option>Bogor</option>
+        <option>Malang</option><option>Denpasar</option><option>Batam</option>
+        <option>Pekanbaru</option><option>Banjarmasin</option><option>Padang</option>
+        <option>Samarinda</option><option>Pontianak</option><option>Lainnya</option>
+      </select>
+    </div>
+    <button class="btn-green" onclick="saveEdit()">💾 Simpan Perubahan</button>
+    <button class="btn-ghost" onclick="closeEdit()">Batal</button>
+  </div>
+</div>
+
+<script>
+// ════════════════════════════════════════════════
+// DATA & CONSTANTS
+// ════════════════════════════════════════════════
+const ALL_BADGES = [
+  { id:'tanam',  icon:'🏅', nama:'Pejuang Hijau',        prog:'Tanam Pohon',   poin:10 },
+  { id:'daur',   icon:'🥇', nama:'Pahlawan Daur Ulang',  prog:'Daur Ulang',    poin:10 },
+  { id:'energi', icon:'🌟', nama:'Duta Energi Bersih',   prog:'Energi Bersih', poin:10 },
+  { id:'laut',   icon:'🐬', nama:'Penjaga Samudra',      prog:'Jaga Laut',     poin:10 },
+];
+
+const RANKS = [
+  { min:0,  icon:'🌱', nama:'Pemula Hijau' },
+  { min:10, icon:'🌿', nama:'Relawan Aktif' },
+  { min:20, icon:'🌳', nama:'Aktivis Muda' },
+  { min:30, icon:'🦋', nama:'Duta Lingkungan' },
+  { min:40, icon:'🌍', nama:'Pejuang Bumi' },
+];
+
+const PROG_ICONS = {
+  'Tanam Pohon':'🌳', 'Daur Ulang':'♻️',
+  'Energi Bersih':'⚡', 'Jaga Laut':'🌊'
+};
+
+// ════════════════════════════════════════════════
+// UTILS
+// ════════════════════════════════════════════════
+function toast(type, msg) {
+  const el = document.createElement('div');
+  el.className = 'toast ' + type;
+  el.innerHTML = (type === 'success' ? '✅ ' : '❌ ') + msg;
+  document.getElementById('toast-box').appendChild(el);
+  setTimeout(() => el.remove(), 3500);
+}
+
+function getUser()     { try { return JSON.parse(localStorage.getItem('user_session')); } catch { return null; } }
+function getMyBadges() { try { return JSON.parse(localStorage.getItem('my_badges') || '[]'); } catch { return []; } }
+function getMyPoin()   { return parseInt(localStorage.getItem('my_poin') || '0'); }
+function getRiwayat()  { try { return JSON.parse(localStorage.getItem('badge_riwayat') || '[]'); } catch { return []; } }
+
+function getRank(poin) {
+  let r = RANKS[0];
+  for (const rank of RANKS) { if (poin >= rank.min) r = rank; }
+  return r;
+}
+function getNextRank(poin) {
+  return RANKS.find(r => r.min > poin) || null;
+}
+
+// ════════════════════════════════════════════════
+// INIT
+// ════════════════════════════════════════════════
+function init() {
+  const user = getUser();
+  if (!user) {
+    // Belum login, redirect ke auth
+    toast('error', 'Kamu belum login!');
+    setTimeout(() => window.location.href = 'auth.html', 1200);
+    return;
+  }
+
+  fillHero(user);
+  fillSidebar(user);
+  renderBadges();
+  renderPrograms(user);
+  renderTimeline();
+}
+
+// ════════════════════════════════════════════════
+// FILL HERO
+// ════════════════════════════════════════════════
+function fillHero(user) {
+  const poin = getMyPoin();
+  const rank = getRank(poin);
+  const nama = user.nama || user.email?.split('@')[0] || 'Anggota';
+
+  document.getElementById('hero-name').textContent    = nama;
+  document.getElementById('hero-sekolah').textContent = user.sekolah || '—';
+  document.getElementById('hero-kota').textContent    = user.kota    || '—';
+  document.getElementById('hero-email').textContent   = user.email   || '—';
+  document.getElementById('hero-rank').textContent    = rank.icon + ' ' + rank.nama;
+  document.getElementById('hero-poin').textContent    = '⭐ ' + poin.toLocaleString('id-ID') + ' Poin';
+
+  // Avatar dari localStorage (kalau pernah set)
+  const savedAvatar = localStorage.getItem('profile_avatar');
+  if (savedAvatar) {
+    document.getElementById('avatar-img').src     = savedAvatar;
+    document.getElementById('avatar-img').style.display  = 'block';
+    document.getElementById('avatar-emoji').style.display = 'none';
+  } else {
+    // Inisial nama sebagai avatar
+    document.getElementById('avatar-emoji').textContent = nama[0]?.toUpperCase() || '🌿';
+  }
+}
+
+// ════════════════════════════════════════════════
+// FILL SIDEBAR
+// ════════════════════════════════════════════════
+function fillSidebar(user) {
+  const myBadges = getMyBadges();
+  const poin     = getMyPoin();
+  const rank     = getRank(poin);
+  const nextRank = getNextRank(poin);
+
+  // Stats
+  document.getElementById('stat-badge').textContent = myBadges.length;
+  document.getElementById('stat-poin').textContent  = poin;
+  document.getElementById('stat-prog').textContent  = [...new Set(myBadges.map(b => b.prog || b.id))].length;
+
+  // Hari bergabung (simpan kalau belum ada)
+  let joinDate = localStorage.getItem('join_date');
+  if (!joinDate) {
+    joinDate = new Date().toISOString();
+    localStorage.setItem('join_date', joinDate);
+  }
+  const days = Math.max(1, Math.round((Date.now() - new Date(joinDate)) / 86400000));
+  document.getElementById('stat-hari').textContent = days;
+
+  // Rank progress bar
+  document.getElementById('rank-name').textContent  = rank.icon + ' ' + rank.nama;
+  document.getElementById('info-sekolah').textContent = user.sekolah || '—';
+  document.getElementById('info-kota').textContent    = user.kota    || '—';
+  document.getElementById('info-email').textContent   = user.email   || '—';
+
+  if (nextRank) {
+    const prev = RANKS[RANKS.indexOf(rank)];
+    const pct  = Math.min(100, Math.round(((poin - rank.min) / (nextRank.min - rank.min)) * 100));
+    document.getElementById('rank-poin-label').textContent  = poin + ' / ' + nextRank.min + ' poin';
+    document.getElementById('rank-next-label').textContent  = nextRank.icon + ' ' + nextRank.nama + ' →';
+    setTimeout(() => {
+      document.getElementById('rank-bar-fill').style.width = pct + '%';
+    }, 300);
+  } else {
+    document.getElementById('rank-poin-label').textContent = poin + ' poin — MAX RANK!';
+    document.getElementById('rank-next-label').textContent = '🌍 Kamu sudah di puncak!';
+    document.getElementById('rank-bar-fill').style.width   = '100%';
+  }
+}
+
+// ════════════════════════════════════════════════
+// RENDER BADGES
+// ════════════════════════════════════════════════
+function renderBadges() {
+  const myBadges = getMyBadges();
+  const earned   = new Set(myBadges.map(b => b.id || b.badge_id));
+  const grid     = document.getElementById('badge-grid-main');
+
+  grid.innerHTML = ALL_BADGES.map(b => {
+    const has    = earned.has(b.id);
+    const isNew  = myBadges.find(mb => (mb.id || mb.badge_id) === b.id)?.isNew;
+    return `
+      <div class="badge-item ${has ? '' : 'locked'} ${isNew ? 'new-badge' : ''}">
+        <div class="badge-emoji">${b.icon}</div>
+        <div class="badge-name">${b.nama}</div>
+        <div class="badge-prog">${b.prog}</div>
+        ${has ? `<div class="badge-poin">+${b.poin} poin</div>` : '<div class="badge-poin" style="opacity:.4">Belum didapat</div>'}
+      </div>`;
+  }).join('');
+}
+
+// ════════════════════════════════════════════════
+// RENDER PROGRAMS
+// ════════════════════════════════════════════════
+function renderPrograms(user) {
+  const container = document.getElementById('prog-list-main');
+  const myBadges  = getMyBadges();
+  const earned    = new Set(myBadges.map(b => b.id || b.badge_id));
+
+  // Cek progress misi dari localStorage
+  const progNames = ['Tanam Pohon','Daur Ulang','Energi Bersih','Jaga Laut'];
+  const items = progNames.map(nama => {
+    const key   = 'misi_' + nama;
+    const state = JSON.parse(localStorage.getItem(key) || '{}');
+    const total = 4; // semua program punya 4 misi
+    const done  = Object.values(state).filter(Boolean).length;
+    const pct   = Math.round((done / total) * 100);
+    const selesai = earned.has(
+      nama === 'Tanam Pohon' ? 'tanam' :
+      nama === 'Daur Ulang'  ? 'daur'  :
+      nama === 'Energi Bersih' ? 'energi' : 'laut'
+    );
+    return { nama, pct: selesai ? 100 : pct, done, total, selesai };
+  });
+
+  if (items.every(i => i.pct === 0 && !i.selesai)) {
+    container.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-state-icon">🌱</div>
+        <p>Belum ikut program apapun.<br>Yuk mulai dari <a href="home.html#program" style="color:var(--green);font-weight:700">halaman beranda</a>!</p>
+      </div>`;
+    return;
+  }
+
+  container.innerHTML = items.map(i => `
+    <div class="prog-item">
+      <div class="prog-item-icon">${PROG_ICONS[i.nama] || '🌿'}</div>
+      <div class="prog-item-info">
+        <div class="prog-item-name">${i.nama} ${i.selesai ? '✅' : ''}</div>
+        <div class="prog-bar">
+          <div class="prog-bar-fill" style="width:0%" data-width="${i.pct}%"></div>
+        </div>
+        <div style="font-size:11px;color:var(--muted);margin-top:5px">${i.done}/${i.total} misi • ${i.pct}% selesai</div>
+      </div>
+      <div class="prog-item-pct">${i.pct}%</div>
+    </div>`).join('');
+
+  // Animate bars setelah render
+  setTimeout(() => {
+    container.querySelectorAll('.prog-bar-fill').forEach(el => {
+      el.style.width = el.dataset.width;
+    });
+  }, 100);
+}
+
+// ════════════════════════════════════════════════
+// RENDER TIMELINE
+// ════════════════════════════════════════════════
+function renderTimeline() {
+  const riwayat   = getRiwayat();
+  const myBadges  = getMyBadges();
+  const container = document.getElementById('timeline-main');
+
+  // Gabungin riwayat badge + riwayat aktivitas
+  const events = [];
+
+  myBadges.forEach(b => {
+    const def = ALL_BADGES.find(a => a.id === (b.id || b.badge_id));
+    if (def) events.push({
+      icon: def.icon,
+      title: 'Mendapat badge ' + def.nama,
+      time: b.time || b.created_at || 'Baru-baru ini'
+    });
+  });
+
+  riwayat.forEach(r => {
+    events.push({ icon:'📋', title:r.teks || r.icon + ' ' + r.title, time:r.time });
+  });
+
+  // Aktivitas dari misi localStorage
+  const progNames = ['Tanam Pohon','Daur Ulang','Energi Bersih','Jaga Laut'];
+  progNames.forEach(nama => {
+    const state = JSON.parse(localStorage.getItem('misi_' + nama) || '{}');
+    if (Object.values(state).some(Boolean)) {
+      events.push({
+        icon: PROG_ICONS[nama] || '🌿',
+        title: 'Menyelesaikan misi ' + nama,
+        time: 'Baru-baru ini'
+      });
+    }
+  });
+
+  if (!events.length) {
+    container.innerHTML = `
+      <div class="tl-empty">
+        <div class="tl-empty-icon">📭</div>
+        <p style="font-size:14px;color:var(--muted)">Belum ada aktivitas.<br>Ikut program dan selesaikan misi!</p>
+      </div>`;
+    return;
+  }
+
+  container.innerHTML = events.slice(0,20).map((e, i) => `
+    <div class="tl-item" style="animation-delay:${i * 0.05}s">
+      <div class="tl-icon">${e.icon}</div>
+      <div class="tl-body">
+        <div class="tl-title">${e.title}</div>
+        <div class="tl-time">${e.time}</div>
+      </div>
+    </div>`).join('');
+}
+
+// ════════════════════════════════════════════════
+// TABS
+// ════════════════════════════════════════════════
+function switchTab(tab, btn) {
+  ['badge','program','aktivitas'].forEach(t => {
+    document.getElementById('tab-' + t).style.display = t === tab ? 'block' : 'none';
+  });
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// ════════════════════════════════════════════════
+// AVATAR
+// ════════════════════════════════════════════════
+function handleAvatarChange(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  if (file.size > 2 * 1024 * 1024) { toast('error','Foto maksimal 2MB ya!'); return; }
+  const reader = new FileReader();
+  reader.onload = e => {
+    const dataUrl = e.target.result;
+    localStorage.setItem('profile_avatar', dataUrl);
+    document.getElementById('avatar-img').src           = dataUrl;
+    document.getElementById('avatar-img').style.display  = 'block';
+    document.getElementById('avatar-emoji').style.display = 'none';
+    toast('success','Foto profil berhasil diupdate!');
+  };
+  reader.readAsDataURL(file);
+}
+
+// ════════════════════════════════════════════════
+// EDIT PROFIL
+// ════════════════════════════════════════════════
+function openEdit() {
+  const user = getUser();
+  if (!user) return;
+  document.getElementById('edit-nama').value   = user.nama    || '';
+  document.getElementById('edit-sekolah').value = user.sekolah || '';
+  document.getElementById('edit-kota').value    = user.kota    || '';
+  document.getElementById('modal-edit').classList.add('open');
+}
+function closeEdit() {
+  document.getElementById('modal-edit').classList.remove('open');
+}
+function saveEdit() {
+  const user    = getUser() || {};
+  const nama    = document.getElementById('edit-nama').value.trim();
+  const sekolah = document.getElementById('edit-sekolah').value.trim();
+  const kota    = document.getElementById('edit-kota').value;
+  if (!nama || !sekolah || !kota) { toast('error','Semua field wajib diisi!'); return; }
+
+  const updated = { ...user, nama, sekolah, kota };
+  localStorage.setItem('user_session', JSON.stringify(updated));
+  closeEdit();
+  toast('success','Profil berhasil diperbarui!');
+  setTimeout(() => location.reload(), 900);
+}
+
+// Close modal klik luar
+document.getElementById('modal-edit').addEventListener('click', e => {
+  if (e.target === document.getElementById('modal-edit')) closeEdit();
+});
+
+// ════════════════════════════════════════════════
+// LOGOUT
+// ════════════════════════════════════════════════
+function doLogout() {
+  // Buat modal custom
+  const overlay = document.createElement('div');
+  overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9999;display:flex;align-items:center;justify-content:center';
+  overlay.innerHTML = `
+    <div style="background:#fff;border-radius:24px;padding:40px 32px;max-width:360px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.2)">
+      <div style="font-size:48px;margin-bottom:16px">👋</div>
+      <h3 style="font-size:1.2rem;font-weight:800;margin-bottom:8px">Yakin ingin keluar?</h3>
+      <p style="font-size:13px;color:#888;margin-bottom:28px">Kamu akan keluar dari akun ini.<br>Progress kuis dan misi tetap tersimpan ya!</p>
+      <div style="display:flex;gap:12px">
+        <button onclick="this.closest('div[style*=fixed]').remove()" 
+          style="flex:1;padding:12px;border:1.5px solid #e0e0e0;border-radius:99px;background:#fff;font-weight:700;cursor:pointer;font-size:14px">Batal</button>
+        <button id="btn-ya-keluar"
+          style="flex:1;padding:12px;border:none;border-radius:99px;background:#e05252;color:#fff;font-weight:700;cursor:pointer;font-size:14px">Ya, Keluar</button>
+      </div>
+    </div>`;
+  document.body.appendChild(overlay);
+  document.getElementById('btn-ya-keluar').onclick = () => {
+    ['user_session','notifs','tgg_notif','badge_riwayat','my_badges','my_poin','dm_list','join_date'].forEach(k => localStorage.removeItem(k));
+    Object.keys(localStorage).forEach(k => {
+      if (k.startsWith('misi_') || k.startsWith('upload_preview_')) localStorage.removeItem(k);
+    });
+    toast('success','Sampai jumpa! 👋');
+    setTimeout(() => window.location.href = '/utama/home.html', 1000);
+  };
+}
+
+// ════════════════════════════════════════════════
+// START
+// ════════════════════════════════════════════════
+init();
+</script>
+</body>
+</html>

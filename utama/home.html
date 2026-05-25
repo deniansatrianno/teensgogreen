@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>Teens Go Green Indonesia 🌿</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="../css/home.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+</head>
+
+<body>
+
+  <!-- TOAST -->
+  <div id="toast-container"></div>
+
+  <!-- NAV -->
+  <!-- NAV -->
+<nav>
+  <div class="section-inner flex items-center justify-between py-3">
+    
+    <!-- KIRI: Logo -->
+    <div class="flex items-center gap-2">
+      <img src="know more show more.jpg" class="w-9 h-9 rounded-lg" onerror="this.style.display='none'">
+      <span class="font-bold text-[1.1rem]" style="color:var(--text)">Teens<span style="color:var(--green)">GoGreen</span></span>
+      <span class="badge text-[9px]">Indonesia</span>
+    </div>
+
+    <!-- TENGAH: Nav links (cuma muncul di desktop) -->
+    <div class="hidden md:flex items-center gap-6">
+      <a href="#tentang" class="nav-link">Tentang</a>
+      <a href="#program" class="nav-link">Program</a>
+      <a href="#kuis" class="nav-link">Kuis</a>
+      <a href="#tips" class="nav-link">Tips</a>
+      <a href="#gabung" class="nav-link">Kontak</a>
+    </div>
+
+    <!-- KANAN: Aksi + Avatar profil -->
+    <div class="flex items-center gap-2">
+
+      <!-- NOTIF BELL -->
+      <button class="nav-icon-btn" id="btn-notif" onclick="toggleInbox()" title="Notifikasi">
+        🔔
+        <span class="nav-icon-badge red" id="notif-badge"></span>
+      </button>
+
+      <!-- PESAN / DM -->
+      <button class="nav-icon-btn" id="btn-dm" onclick="openModal('dm')" title="Pesan">
+        ✉️
+        <span class="nav-icon-badge blue" id="dm-badge"></span>
+      </button>
+
+      <!-- BADGE COLLECTION -->
+      <button class="nav-icon-btn" id="btn-badge" onclick="openModal('badge-collection')" title="Badge Saya" style="display:none">
+        🏆
+        <span class="nav-icon-badge green" id="badge-count-dot"></span>
+      </button>
+
+      <!-- AVATAR PROFIL (muncul kalau sudah login) -->
+      <div id="user-pill" style="display:none">
+        <a href="profil.html" class="nav-avatar" title="Lihat Profil" style="position:relative;display:flex;align-items:center;justify-content:center">
+  <img id="nav-avatar-img" src="" alt="" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;border-radius:50%;display:none">
+  <span id="nav-avatar-initials" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);line-height:1;font-weight:700"></span>
+</a>
+        <span id="user-name-display" class="hidden md:inline" style="font-size:13px;font-weight:700;color:var(--text)"></span>
+        <button class="nav-logout-btn" onclick="logoutUser()">Keluar</button>
+      </div>
+
+      <!-- AUTH BUTTONS (muncul kalau belum login, desktop only) -->
+      <div id="auth-buttons" class="hidden md:flex items-center gap-2">
+        <button class="btn btn-ghost" style="padding:8px 18px;font-size:13px" onclick="window.location.href='auth.html'">Masuk</button>
+        <button class="btn btn-primary" style="padding:8px 18px;font-size:13px" onclick="window.location.href='auth.html?tab=daftar'">Daftar</button>
+      </div>
+
+      <!-- HAMBURGER (mobile) -->
+      <button onclick="toggleMenu()" class="md:hidden nav-hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- MOBILE MENU -->
+  <div id="mobileMenu" class="hidden md:hidden px-6 pb-4 flex flex-col gap-3">
+    <a href="#tentang" style="color:var(--muted)">Tentang</a>
+    <a href="#program" style="color:var(--muted)">Program</a>
+    <a href="#kuis" style="color:var(--muted)">Kuis</a>
+    <a href="#tips" style="color:var(--muted)">Tips</a>
+    <a href="#gabung" style="color:var(--muted)">Kontak</a>
+    <a href="profil.html" style="color:var(--muted)">👤 Profil</a>
+    <div style="display:flex;gap:8px;margin-top:8px">
+      <button class="btn btn-ghost" style="flex:1;justify-content:center;padding:10px;font-size:13px" onclick="window.location.href='auth.html'">Masuk</button>
+      <button class="btn btn-primary" style="flex:1;justify-content:center;font-size:13px" onclick="window.location.href='auth.html?tab=daftar'">Daftar</button>
+    </div>
+  </div>
+</nav>
+
+  <!-- INBOX PANEL -->
+  <div id="inbox-panel">
+    <div class="inbox-hdr">
+      <h4>🔔 Notifikasi</h4>
+      <button class="inbox-mark" onclick="markAllNotifRead()">Tandai dibaca</button>
+    </div>
+    <div class="inbox-list" id="notif-list"></div>
+    <div class="inbox-footer">
+      <button onclick="clearNotif()">🗑️ Hapus semua</button>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section style="padding:100px 0 80px;position:relative;overflow:hidden">
+    <div
+      style="position:absolute;top:-100px;left:-100px;width:500px;height:500px;background:radial-gradient(circle,rgba(34,160,80,.1),transparent 70%);pointer-events:none">
+    </div>
+    <div
+      style="position:absolute;bottom:-80px;right:-80px;width:400px;height:400px;background:radial-gradient(circle,rgba(34,160,80,.07),transparent 70%);pointer-events:none">
+    </div>
+    <div class="section-inner" style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:24px">
+      <div class="fade-up"><span class="badge">🇮🇩 Gerakan Remaja Hijau Indonesia</span></div>
+      <div class="fade-up" style="animation-delay:.1s">
+        <h1 style="font-size:clamp(2.4rem,6vw,4rem);font-weight:900;color:var(--text);line-height:1.15;max-width:780px">
+          Remaja Peduli Bumi,<br /><span style="color:var(--green)">Masa Depan Lebih Hijau.</span>
+        </h1>
+      </div>
+      <div class="fade-up" style="animation-delay:.2s">
+        <p style="font-size:1.05rem;color:var(--muted);max-width:540px;line-height:1.75">
+          Bergabunglah dengan ribuan remaja Indonesia yang bergerak bersama menjaga lingkungan — dari sekolah, rumah,
+          hingga komunitas.
+        </p>
+      </div>
+      <div id="hero-cta-buttons" class="fade-up" style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;animation-delay:.3s">
+  <button class="btn btn-primary" onclick="window.location.href='auth.html?tab=daftar'">Gabung Gratis 🌿</button>
+  <a href="#program"><button class="btn btn-ghost">Lihat Program</button></a>
+</div>
+      <div class="fade-up" style="display:flex;align-items:center;gap:32px;margin-top:12px;animation-delay:.4s">
+        <div style="text-align:center">
+          <div id="s1" class="stat-num" style="font-size:2rem">0</div>
+          <div style="font-size:12px;color:var(--muted);font-weight:600;margin-top:4px">Anggota Aktif</div>
+        </div>
+        <div class="divider" style="height:40px"></div>
+        <div style="text-align:center">
+          <div id="s4" class="stat-num" style="font-size:2rem">0</div>
+          <div style="font-size:12px;color:var(--muted);font-weight:600;margin-top:4px">Sekolah</div>
+        </div>
+        <div class="divider" style="height:40px"></div>
+        <div style="text-align:center">
+          <div id="s3" class="stat-num" style="font-size:2rem">0</div>
+          <div style="font-size:12px;color:var(--muted);font-weight:600;margin-top:4px">Provinsi</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TENTANG -->
+  <section id="tentang" style="background:#fff">
+    <div class="section-inner">
+      <div class="fade-up" style="text-align:center;margin-bottom:56px">
+        <span class="label">Tentang Kami</span>
+        <h2 style="font-size:2.2rem;font-weight:900;color:var(--text);margin-top:12px">Siapa Teens Go Green?</h2>
+        <p
+          style="color:var(--muted);margin-top:12px;max-width:520px;margin-left:auto;margin-right:auto;line-height:1.7">
+          Komunitas remaja yang percaya perubahan besar dimulai dari langkah kecil.</p>
+      </div>
+      <div class="fade-up" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px">
+        <div class="card" style="padding:32px">
+          <div
+            style="width:52px;height:52px;background:var(--green-light);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:20px">
+            🌱</div>
+          <h3 style="font-size:1.1rem;font-weight:700;color:var(--text);margin-bottom:10px">Edukasi Lingkungan</h3>
+          <p style="font-size:14px;color:var(--muted);line-height:1.7">Workshop, webinar, dan materi seru tentang
+            perubahan iklim, sampah, dan energi bersih yang mudah dipahami remaja.</p>
+        </div>
+        <div class="card" style="padding:32px">
+          <div
+            style="width:52px;height:52px;background:var(--green-light);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:20px">
+            🤝</div>
+          <h3 style="font-size:1.1rem;font-weight:700;color:var(--text);margin-bottom:10px">Aksi Nyata</h3>
+          <p style="font-size:14px;color:var(--muted);line-height:1.7">Tanam pohon, bersih pantai, daur ulang sampah,
+            dan green campaign di sekolah bersama teman-teman se-Indonesia.</p>
+        </div>
+        <div class="card" style="padding:32px">
+          <div
+            style="width:52px;height:52px;background:var(--green-light);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:20px">
+            🏆</div>
+          <h3 style="font-size:1.1rem;font-weight:700;color:var(--text);margin-bottom:10px">Kompetisi & Award</h3>
+          <p style="font-size:14px;color:var(--muted);line-height:1.7">Ikut lomba inovasi hijau, poster lingkungan, dan
+            essay challenge dengan hadiah menarik dari mitra nasional kami.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAM -->
+  <!-- PROGRAM -->
+  <section id="program">
+    <div class="section-inner">
+      <div class="fade-up" style="text-align:center;margin-bottom:48px">
+        <span class="label">Program Unggulan</span>
+        <h2 style="font-size:2.2rem;font-weight:900;color:var(--text);margin-top:12px">Pilih Aksimu</h2>
+        <p style="color:var(--muted);margin-top:12px">Pilih program yang sesuai minatmu dan mulai berkontribusi!</p>
+      </div>
+
+     <!-- KARTU PROGRAM GRID -->
+<div class="fade-up" id="program-cards-grid"
+  style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-bottom:36px">
+  <div style="text-align:center;padding:40px;color:var(--muted)">Memuat program...</div>
+</div>
+
+<!-- DETAIL PROGRAM -->
+<div class="fade-up card" style="padding:40px" id="program-box">
+  <div id="program-detail-content" style="display:flex;flex-direction:column;gap:24px">
+    <div style="text-align:center;color:var(--muted);padding:20px">Pilih program di atas untuk melihat detail.</div>
+  </div>
+</div>
+      
+    </div>
+  </section>
+  <!-- KUIS -->
+  <section id="kuis" style="background:#fff">
+    <div class="section-inner" style="max-width:680px">
+      <div class="fade-up" style="text-align:center;margin-bottom:48px">
+        <span class="label">Interaktif</span>
+        <h2 style="font-size:2.2rem;font-weight:900;color:var(--text);margin-top:12px">Kuis Sadar Lingkungan</h2>
+        <p style="color:var(--muted);margin-top:12px">Uji pengetahuanmu tentang lingkungan hidup!</p>
+      </div>
+      <div class="fade-up card" style="padding:36px">
+        <div id="quiz-header" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+          <span class="badge" id="q-num">Soal 1 / 8</span>
+          <span style="font-size:14px;font-weight:700;color:var(--green)" id="q-score">Skor: 0</span>
+        </div>
+        <div class="progress" style="margin-bottom:24px">
+          <div class="progress-fill" id="q-bar" style="width:12.5%"></div>
+        </div>
+        <h3 id="q-text" style="font-size:1.05rem;font-weight:700;color:var(--text);margin-bottom:20px;line-height:1.6">
+        </h3>
+        <div id="q-options"></div>
+        <div id="q-feedback"
+          style="display:none;margin-top:16px;padding:14px 18px;border-radius:12px;font-size:13px;font-weight:500;line-height:1.6">
+        </div>
+        <button id="q-next" onclick="nextQuestion()" class="btn btn-primary"
+          style="margin-top:20px;display:none;font-size:13px;padding:10px 22px">Soal Berikutnya →</button>
+        <div id="q-result" style="display:none;text-align:center;padding:16px 0">
+          <div id="q-emoji" style="font-size:64px;margin-bottom:12px"></div>
+          <h3 style="font-size:1.3rem;font-weight:800;color:var(--text)" id="q-final"></h3>
+          <p style="color:var(--muted);font-size:14px;margin-top:8px;margin-bottom:24px" id="q-msg"></p>
+          <button class="btn btn-primary" onclick="restartQuiz()">Ulangi Kuis 🔄</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIPS -->
+  <section id="tips">
+    <div class="section-inner">
+      <div class="fade-up" style="text-align:center;margin-bottom:48px">
+        <span class="label">Panduan Hidup Hijau</span>
+        <h2 style="font-size:2.2rem;font-weight:900;color:var(--text);margin-top:12px">Tips Hijau untuk Remaja</h2>
+        <p style="color:var(--muted);margin-top:12px">Hal kecil yang bisa kamu lakukan setiap hari</p>
+        <div class="fade-up grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-4 mt-6">
+          <a href="artikel-tas.html" class="no-underline block group">
+            <div
+              class="tip-card transition-all duration-300 ease-out hover:-translate-y-1.5 hover:scale-[1.02] hover:shadow-lg rounded-xl">
+              <div style="font-weight:700;color:var(--text);margin-bottom:8px">🛍️ Bawa Tas Sendiri</div>
+              <p style="font-size:13px;color:var(--muted);line-height:1.7">Hindari kantong plastik sekali pakai. 1 tas
+                kain bisa menggantikan 700 kantong plastik dalam setahun.</p>
+              <p class="text-xs mt-2 transition-all duration-300 group-hover:translate-x-1" style="color:var(--green)">
+                Pelajari lebih lanjut →</p>
+            </div>
+          </a>
+          <a href="artikel-air.html" class="no-underline block group">
+            <div
+              class="tip-card transition-all duration-300 ease-out hover:-translate-y-1.5 hover:scale-[1.02] hover:shadow-lg rounded-xl">
+              <div style="font-weight:700;color:var(--text);margin-bottom:8px">💧 Hemat Air</div>
+              <p style="font-size:13px;color:var(--muted);line-height:1.7">Matikan keran saat sikat gigi. Ini menghemat
+                ±9 liter air per hari.</p>
+              <p class="text-xs mt-2 transition-all duration-300 group-hover:translate-x-1" style="color:var(--green)">
+                Pelajari lebih lanjut →</p>
+            </div>
+          </a>
+          <a href="artikel-transport.html" class="no-underline block group">
+            <div
+              class="tip-card transition-all duration-300 ease-out hover:-translate-y-1.5 hover:scale-[1.02] hover:shadow-lg rounded-xl">
+              <div style="font-weight:700;color:var(--text);margin-bottom:8px">🚲 Transportasi Ramah Lingkungan</div>
+              <p style="font-size:13px;color:var(--muted);line-height:1.7">Jalan kaki, sepeda, atau angkutan umum untuk
+                kurangi emisi.</p>
+              <p class="text-xs mt-2 transition-all duration-300 group-hover:translate-x-1" style="color:var(--green)">
+                Pelajari lebih lanjut →</p>
+            </div>
+          </a>
+          <a href="artikel-listrik.html" class="no-underline block group">
+            <div
+              class="tip-card transition-all duration-300 ease-out hover:-translate-y-1.5 hover:scale-[1.02] hover:shadow-lg rounded-xl">
+              <div style="font-weight:700;color:var(--text);margin-bottom:8px">🔌 Cabut Charger</div>
+              <p style="font-size:13px;color:var(--muted);line-height:1.7">Charger tetap nyedot listrik walau tidak
+                dipakai.</p>
+              <p class="text-xs mt-2 transition-all duration-300 group-hover:translate-x-1" style="color:var(--green)">
+                Pelajari lebih lanjut →</p>
+            </div>
+          </a>
+          <a href="artikel-daging.html" class="no-underline block group">
+            <div
+              class="tip-card transition-all duration-300 ease-out hover:-translate-y-1.5 hover:scale-[1.02] hover:shadow-lg rounded-xl">
+              <div style="font-weight:700;color:var(--text);margin-bottom:8px">🌿 Kurangi Daging</div>
+              <p style="font-size:13px;color:var(--muted);line-height:1.7">Produksi daging menyumbang emisi besar secara
+                global.</p>
+              <p class="text-xs mt-2 transition-all duration-300 group-hover:translate-x-1" style="color:var(--green)">
+                Pelajari lebih lanjut →</p>
+            </div>
+          </a>
+          <a href="artikel-digital.html" class="no-underline block group">
+            <div
+              class="tip-card transition-all duration-300 ease-out hover:-translate-y-1.5 hover:scale-[1.02] hover:shadow-lg rounded-xl">
+              <div style="font-weight:700;color:var(--text);margin-bottom:8px">📱 Digital, Bukan Kertas</div>
+              <p style="font-size:13px;color:var(--muted);line-height:1.7">Gunakan catatan digital untuk kurangi
+                penebangan pohon.</p>
+              <p class="text-xs mt-2 transition-all duration-300 group-hover:translate-x-1" style="color:var(--green)">
+                Pelajari lebih lanjut →</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERI -->
+  <section id="galeri" style="background:#fff">
+    <div class="section-inner">
+      <div class="fade-up" style="text-align:center;margin-bottom:48px">
+        <span class="label">Galeri Aksi</span>
+        <h2 style="font-size:2.2rem;font-weight:900;color:var(--text);margin-top:12px">Aksi Nyata di Seluruh Indonesia
+        </h2>
+      </div>
+      <div class="fade-up" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px">
+        <div class="gal-card" onclick="openModal('g1')">
+          <div class="gal-thumb"><img src="../gambar/menanam.jpg"
+              style="width:100%;height:100%;object-fit:cover;border-radius:12px;"
+              onerror="this.parentElement.innerHTML='🌳'"></div>
+          <div style="padding:18px">
+            <div style="font-weight:700;font-size:14px;color:var(--text);margin-bottom:4px">Tanam Pohon Bersama</div>
+            <div style="font-size:12px;color:var(--muted)">Jakarta · April 2025</div>
+          </div>
+        </div>
+        <div class="gal-card" onclick="openModal('g2')">
+          <div class="gal-thumb"><img src="../gambar/bersih.jpg"
+              style="width:100%;height:100%;object-fit:cover;border-radius:12px;"
+              onerror="this.parentElement.innerHTML='🏖️'"></div>
+          <div style="padding:18px">
+            <div style="font-weight:700;font-size:14px;color:var(--text);margin-bottom:4px">Bersih Pantai Kuta</div>
+            <div style="font-size:12px;color:var(--muted)">Bali · Maret 2025</div>
+          </div>
+        </div>
+        <div class="gal-card" onclick="openModal('g3')">
+          <div class="gal-thumb"><img src="../gambar/daur.jpg"
+              style="width:100%;height:100%;object-fit:cover;border-radius:12px;"
+              onerror="this.parentElement.innerHTML='♻️'"></div>
+          <div style="padding:18px">
+            <div style="font-weight:700;font-size:14px;color:var(--text);margin-bottom:4px">Workshop Daur Ulang</div>
+            <div style="font-size:12px;color:var(--muted)">Surabaya · Feb 2025</div>
+          </div>
+        </div>
+        <div class="gal-card" onclick="openModal('g4')">
+          <div class="gal-thumb"><img src="../gambar/campus.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:12px;"
+              onerror="this.parentElement.innerHTML='🌱'"></div>
+          <div style="padding:18px">
+            <div style="font-weight:700;font-size:14px;color:var(--text);margin-bottom:4px">Green Campus Fest</div>
+            <div style="font-size:12px;color:var(--muted)">Bandung · Jan 2025</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+ <!-- ===== TESTIMONIAL ===== -->
+<section id="testimonial" style="background:#fff">
+  <div class="section-inner">
+    <div class="fade-up" style="text-align:center;margin-bottom:48px">
+      <span class="label">Suara Anggota</span>
+      <h2 style="font-size:2.2rem;font-weight:900;color:var(--text);margin-top:12px">Apa Kata Mereka?</h2>
+      <p style="color:var(--muted);margin-top:12px">Cerita nyata dari anggota Teens Go Green di seluruh Indonesia</p>
+    </div>
+
+    <div class="relative">
+  <div class="overflow-hidden">
+    <div id="testi-track" class="flex transition-transform duration-[400ms] ease-in-out will-change-transform"></div>
+  </div>
+  <div class="flex items-center justify-between mt-4">
+    <div id="testi-dots" class="flex items-center gap-1.5"></div>
+    <div class="flex gap-2">
+      <button onclick="prevTesti()" aria-label="Sebelumnya"
+        class="w-10 h-10 rounded-full border-2 border-[var(--green)] text-[var(--green)] bg-white text-xl flex items-center justify-center transition hover:bg-[var(--green)] hover:text-white active:scale-95">
+        ‹
+      </button>
+      <button onclick="nextTesti()" aria-label="Berikutnya"
+        class="w-10 h-10 rounded-full border-2 border-[var(--green)] text-[var(--green)] bg-white text-xl flex items-center justify-center transition hover:bg-[var(--green)] hover:text-white active:scale-95">
+        ›
+      </button>
+    </div>
+  </div>
+</div>
+
+    <!-- TOMBOL TULIS (muncul kalau login) -->
+    <div style="text-align:center;margin-top:24px">
+      <button id="btn-tulis-testi" onclick="toggleFormTesti()" class="btn btn-ghost" style="display:none">✍️ Tulis Testimoni</button>
+    </div>
+
+    <!-- FORM KIRIM (tersembunyi default) -->
+    <div id="testi-form-wrap" style="display:none;max-width:520px;margin:24px auto 0">
+      <div class="card" style="padding:28px">
+        <h3 style="font-size:1rem;font-weight:800;color:var(--text);margin-bottom:20px">✍️ Bagikan Pengalamanmu</h3>
+
+        <!-- Rating bintang -->
+        <div style="margin-bottom:16px">
+          <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:8px">RATING</div>
+          <div id="star-input" style="display:flex;gap:8px;font-size:30px;cursor:pointer">
+            <span class="star" onclick="setRating(1)" data-v="1">☆</span>
+            <span class="star" onclick="setRating(2)" data-v="2">☆</span>
+            <span class="star" onclick="setRating(3)" data-v="3">☆</span>
+            <span class="star" onclick="setRating(4)" data-v="4">☆</span>
+            <span class="star" onclick="setRating(5)" data-v="5">☆</span>
+          </div>
+          <input type="hidden" id="testi-rating" value="5">
+        </div>
+
+        <div style="margin-bottom:12px">
+  <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:8px">PERANMU</div>
+  <select id="testi-role" onchange="updatePeran()"
+    style="width:100%;padding:10px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:13px;outline:none;box-sizing:border-box;background:#fff;color:var(--text);font-family:inherit">
+    <option value="">Peranmu Sebagai...</option>
+    <option value="Pelajar SMP/SMA">🎒 Pelajar SMP/SMA</option>
+    <option value="Mahasiswa">🎓 Mahasiswa</option>
+    <option value="Guru / Pendidik">👩‍🏫 Guru / Pendidik</option>
+    <option value="Organisasi / Komunitas">🤝 Organisasi / Komunitas</option>
+    <option value="Lainnya">✨ Lainnya</option>
+  </select>
+</div>
+
+<div style="margin-bottom:12px">
+  <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:8px">PROGRAM YANG DIIKUTI</div>
+  <select id="testi-program" onchange="updatePeran()"
+    style="width:100%;padding:10px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:13px;outline:none;box-sizing:border-box;background:#fff;color:var(--text);font-family:inherit">
+    <option value="">Pilih Program...</option>
+    <option value="🌳 Green Campus">🌳 Green Campus</option>
+    <option value="♻️ Daur Ulang">♻️ Daur Ulang</option>
+    <option value="⚡ Solar Youth">⚡ Solar Youth</option>
+    <option value="🌊 Ocean Guard">🌊 Ocean Guard</option>
+  </select>
+</div>
+
+<input type="hidden" id="testi-peran" value="" />
+
+        <textarea id="testi-isi" rows="4"
+          placeholder="Ceritakan pengalamanmu bergabung di Teens Go Green... (min. 10 karakter)"
+          style="width:100%;resize:none;margin-bottom:12px;padding:10px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:13px;outline:none;box-sizing:border-box;font-family:inherit"></textarea>
+
+        <button class="btn btn-primary" onclick="kirimTestimoni()" style="width:100%;justify-content:center;padding:12px">
+          Kirim Testimoni 🌿
+        </button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+  <!-- ===== BERITA / ARTIKEL ===== -->
+  <section id="berita">
+    <div class="section-inner">
+      <div class="fade-up"
+        style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:36px;flex-wrap:wrap;gap:16px">
+        <div>
+          <span class="label">Terbaru</span>
+          <h2 style="font-size:2rem;font-weight:900;color:var(--text);margin-top:12px">Berita & Artikel Hijau</h2>
+        </div>
+        <a href="#" style="font-size:13px;color:var(--green);font-weight:700;text-decoration:none">Lihat semua →</a>
+      </div>
+
+      <div class="swiper mySwiper fade-up">
+        <div class="swiper-wrapper" id="news-container">
+          <div class="swiper-slide">
+            <div class="news-card">
+              <div class="news-thumb" style="background:#eee; height: 200px;"></div>
+              <div class="news-body">
+                <h3 class="news-title">Sedang mencari berita lingkungan terbaru...</h3>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="swiper-pagination"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MITRA / PARTNER ===== -->
+  <!-- ===== MITRA / PARTNER ===== -->
+<section style="background:#fff;padding:60px 0;overflow:hidden">
+  <div class="section-inner">
+    <div class="fade-up" style="text-align:center;margin-bottom:40px">
+      <span class="label">Didukung Oleh</span>
+      <h2 style="font-size:1.8rem;font-weight:900;color:var(--text);margin-top:12px">Mitra & Pendukung Kami</h2>
+    </div>
+  </div>
+  <div style="position:relative;overflow:hidden">
+    <div style="position:absolute;left:0;top:0;width:120px;height:100%;background:linear-gradient(to right,#fff,transparent);z-index:2;pointer-events:none"></div>
+    <div style="position:absolute;right:0;top:0;width:120px;height:100%;background:linear-gradient(to left,#fff,transparent);z-index:2;pointer-events:none"></div>
+    <div id="marquee-track" style="display:flex;gap:20px;width:max-content;animation:marquee 30s linear infinite"></div>
+  </div>
+</section>
+
+  <!-- ===== FAQ ===== -->
+  <section id="faq">
+    <div class="section-inner" style="max-width:720px">
+      <div class="fade-up" style="text-align:center;margin-bottom:48px">
+        <span class="label">FAQ</span>
+        <h2 style="font-size:2.2rem;font-weight:900;color:var(--text);margin-top:12px">Pertanyaan Umum</h2>
+        <p style="color:var(--muted);margin-top:12px">Ada yang mau ditanyakan? Kami jawab di sini!</p>
+      </div>
+      <div class="fade-up" id="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span>Apakah Teens Go Green gratis untuk diikuti?</span>
+            <span class="faq-arrow">▾</span>
+          </button>
+          <div class="faq-a">Ya, 100% gratis! Kamu bisa daftar, ikut program, dan dapatkan badge tanpa biaya apapun.
+            Kami percaya bahwa kepedulian lingkungan harusnya bisa diakses semua remaja Indonesia.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span>Siapa saja yang bisa bergabung?</span>
+            <span class="faq-arrow">▾</span>
+          </button>
+          <div class="faq-a">Semua remaja Indonesia berusia 13–25 tahun, baik pelajar SMP, SMA, maupun mahasiswa. Guru
+            dan pendidik juga bisa bergabung sebagai mitra pendidikan.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span>Bagaimana cara ikut program?</span>
+            <span class="faq-arrow">▾</span>
+          </button>
+          <div class="faq-a">Daftar akun terlebih dahulu, lalu pilih program yang kamu minati (Green Campus, Daur Ulang,
+            Solar Youth, atau Ocean Guard). Setiap program punya misi-misi yang bisa kamu selesaikan secara mandiri atau
+            bersama teman.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span>Apa itu badge dan bagaimana cara mendapatkannya?</span>
+            <span class="faq-arrow">▾</span>
+          </button>
+          <div class="faq-a">Badge adalah penghargaan digital yang kamu dapat setelah menyelesaikan misi atau program.
+            Badge bisa ditukar dengan reward menarik seperti merchandise TGG, e-voucher, dan sertifikat resmi.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span>Apakah ada sertifikat setelah menyelesaikan program?</span>
+            <span class="faq-arrow">▾</span>
+          </button>
+          <div class="faq-a">Ya! Setiap anggota yang berhasil menyelesaikan program akan mendapatkan sertifikat digital
+            resmi dari Teens Go Green Indonesia yang bisa dicantumkan di CV atau portofolio.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="gabung">
+    <div class="section-inner">
+      <div class="fade-up card" style="padding:52px 48px" id="gabung-card">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:start">
+          <div>
+            <span class="label">Bergabung</span>
+            <h2 style="font-size:2rem;font-weight:900;color:var(--text);margin-top:12px;margin-bottom:16px">Siap Ikut
+              Bergerak?</h2>
+            <p style="font-size:14px;color:var(--muted);line-height:1.75;margin-bottom:28px">Apakah kamu pelajar, guru,
+              atau organisasi? Kami terbuka untuk semua yang ingin berkontribusi menjaga bumi Indonesia.</p>
+            <div style="display:flex;flex-direction:column;gap:12px">
+              <div style="display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted)"><span
+                  style="width:32px;height:32px;background:var(--green-faint);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0">📧</span>hello@teensgogreen.id
+              </div>
+              <div style="display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted)"><span
+                  style="width:32px;height:32px;background:var(--green-faint);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0">📍</span>Jakarta
+                Selatan, DKI Jakarta</div>
+              <div style="display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted)"><span
+                  style="width:32px;height:32px;background:var(--green-faint);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0">📱</span>@teensgogreen.id
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <input type="text" id="f-nama" placeholder="Nama lengkap kamu" />
+            <input type="email" id="f-email" placeholder="Email aktif" />
+            <select id="f-peran">
+              <option value="">Peranmu Sebagai...</option>
+              <option>Pelajar SMP/SMA</option>
+              <option>Mahasiswa</option>
+              <option>Guru / Pendidik</option>
+              <option>Organisasi / Komunitas</option>
+              <option>Lainnya</option>
+            </select>
+            <textarea id="f-pesan" rows="3" placeholder="Ceritakan alasan kamu ingin bergabung..."></textarea>
+            <button class="btn btn-primary" onclick="kirimForm()"
+              style="width:100%;justify-content:center;padding:13px">Kirim Pesan</button>
+            <div id="form-ok"
+              style="display:none;text-align:center;color:var(--green);font-size:13px;font-weight:600;padding:8px;background:rgba(34,160,80,.08);border:1px solid rgba(34,160,80,.2);border-radius:10px">
+              ✅ Terima kasih! Kami akan hubungi kamu dalam 2 hari.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- FOOTER -->
+  <footer style="padding:52px 0 32px">
+    <div class="section-inner">
+      <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px">
+        <div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+            <div
+              style="width:32px;height:32px;background:var(--green);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px">
+              🌿</div>
+            <span style="font-family:'Playfair Display',serif;font-weight:700;color:#e8f5ec">TeensGoGreen</span>
+          </div>
+          <p style="font-size:13px;color:#8ab89a;line-height:1.7;max-width:240px">Gerakan remaja Indonesia untuk bumi
+            yang lebih hijau dan masa depan yang berkelanjutan.</p>
+        </div>
+        <div>
+          <div
+            style="font-size:12px;font-weight:700;color:#e8f5ec;letter-spacing:.06em;text-transform:uppercase;margin-bottom:16px">
+            Program</div>
+          <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;color:#8ab89a"><span>Tanam
+              Pohon</span><span>Daur Ulang</span><span>Energi Bersih</span><span>Jaga Laut</span></div>
+        </div>
+        <div>
+          <div
+            style="font-size:12px;font-weight:700;color:#e8f5ec;letter-spacing:.06em;text-transform:uppercase;margin-bottom:16px">
+            Belajar</div>
+          <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;color:#8ab89a"><span>Artikel &
+              Blog</span><span>Video Edukasi</span><span>Modul Sekolah</span><span>Webinar</span></div>
+        </div>
+        <div>
+          <div
+            style="font-size:12px;font-weight:700;color:#e8f5ec;letter-spacing:.06em;text-transform:uppercase;margin-bottom:16px">
+            Sosial</div>
+          <div style="display:flex;flex-direction:column;gap:10px;font-size:13px">
+            <a href="https://instagram.com/teensgogreen.id" target="_blank"
+              style="color:#8ab89a;text-decoration:none">Instagram</a>
+            <a href="https://tiktok.com/@teensgogreen.id" target="_blank"
+              style="color:#8ab89a;text-decoration:none">TikTok</a>
+            <a href="https://youtube.com/@teensgogreen" target="_blank"
+              style="color:#8ab89a;text-decoration:none">YouTube</a>
+            <a href="https://twitter.com/teensgogreen" target="_blank"
+              style="color:#8ab89a;text-decoration:none">Twitter/X</a>
+          </div>
+        </div>
+      </div>
+      <div
+        style="border-top:1px solid rgba(34,160,80,.2);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+        <p style="font-size:12px;color:#5a8a6a">© 2025 Teens Go Green Indonesia. Dibuat dengan ❤️ untuk bumi.</p>
+        <p style="font-size:12px;color:#5a8a6a">Proyek Akhir — Untuk masa depan yang lebih hijau 🌿</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== MODAL DAFTAR ===== -->
+  <div class="modal-bg" id="modal-daftar">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('daftar')">✕</button>
+      <div style="text-align:center;margin-bottom:28px">
+        <div
+          style="display:inline-flex;align-items:center;gap:6px;background:var(--green-light);border:1px solid rgba(34,160,80,.2);border-radius:20px;padding:4px 12px;font-size:11px;font-weight:700;color:var(--green);margin-bottom:14px;letter-spacing:.3px">
+          <span
+            style="width:6px;height:6px;background:var(--green);border-radius:50%;display:inline-block"></span>GRATIS
+          SELAMANYA
+        </div>
+        <div
+          style="width:56px;height:56px;background:var(--green-light);border:1px solid rgba(34,160,80,.25);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 14px">
+          🌿</div>
+        <h3 style="font-size:1.2rem;font-weight:800;color:var(--text)">Daftar Anggota Baru</h3>
+        <p style="font-size:13px;color:var(--muted);margin-top:6px">Bergabung & mulai bergerak bersama komunitas hijau
+        </p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div style="position:relative"><span
+            style="position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:14px;opacity:.5;pointer-events:none">👤</span><input
+            type="text" id="d-nama" placeholder="Nama lengkap" style="padding-left:36px" /></div>
+        <div style="position:relative"><span
+            style="position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:14px;opacity:.5;pointer-events:none">✉</span><input
+            type="email" id="d-email" placeholder="Alamat email" style="padding-left:36px" /></div>
+        <div style="position:relative"><span
+            style="position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:14px;opacity:.5;pointer-events:none">🔒</span><input
+            type="password" id="d-password" placeholder="Buat password (min. 6 karakter)" style="padding-left:36px" />
+        </div>
+        <div style="position:relative"><span
+            style="position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:14px;opacity:.5;pointer-events:none">🏫</span><input
+            type="text" id="d-sekolah" placeholder="Nama sekolah / kampus" style="padding-left:36px" /></div>
+        <div style="position:relative"><span
+            style="position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:14px;opacity:.5;pointer-events:none;z-index:1">📍</span><select
+            id="d-kota" style="padding-left:36px">
+            <option value="">Pilih provinsi...</option>
+            <option>DKI Jakarta</option>
+            <option>Jawa Barat</option>
+            <option>Jawa Tengah</option>
+            <option>Jawa Timur</option>
+            <option>Bali</option>
+            <option>Sumatera Utara</option>
+            <option>Sulawesi Selatan</option>
+            <option>Provinsi lainnya</option>
+          </select></div>
+        <div id="daftar-err" class="err-text"></div>
+        <button class="btn btn-primary" id="btn-daftar" onclick="submitDaftar()"
+          style="width:100%;justify-content:center;padding:13px;margin-top:4px">Daftar Sekarang 🌱</button>
+        <div id="daftar-ok"
+          style="display:none;text-align:center;color:var(--green);font-size:13px;font-weight:600;padding:10px;background:rgba(34,160,80,.08);border:1px solid rgba(34,160,80,.2);border-radius:10px">
+          🎉 Selamat bergabung! Cek email kamu ya.</div>
+        <div style="display:flex;align-items:center;gap:10px;margin:2px 0">
+          <div style="flex:1;height:1px;background:var(--border)"></div><span
+            style="font-size:11.5px;color:var(--subtle)">atau</span>
+          <div style="flex:1;height:1px;background:var(--border)"></div>
+        </div>
+        <p style="text-align:center;font-size:13px;color:var(--muted)">Sudah punya akun? <a href="#"
+            onclick="switchModal('daftar','login')"
+            style="color:var(--green);font-weight:700;text-decoration:none">Masuk di sini</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MODAL LOGIN ===== -->
+  <div class="modal-bg" id="modal-login">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('login')">✕</button>
+      <div style="text-align:center;margin-bottom:28px">
+        <div
+          style="display:inline-flex;align-items:center;gap:6px;background:var(--green-light);border:1px solid rgba(34,160,80,.2);border-radius:20px;padding:4px 12px;font-size:11px;font-weight:700;color:var(--green);margin-bottom:14px;letter-spacing:.3px">
+          <span
+            style="width:6px;height:6px;background:var(--green);border-radius:50%;display:inline-block"></span>SELAMAT
+          DATANG KEMBALI
+        </div>
+        <div
+          style="width:56px;height:56px;background:var(--green-light);border:1px solid rgba(34,160,80,.25);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 14px">
+          🔑</div>
+        <h3 style="font-size:1.2rem;font-weight:800;color:var(--text)">Masuk ke Akun</h3>
+        <p style="font-size:13px;color:var(--muted);margin-top:6px">Lanjutkan perjuangan hijaumu bersama kami</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div style="position:relative"><span
+            style="position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:14px;opacity:.5;pointer-events:none">✉</span><input
+            type="email" id="l-email" placeholder="Alamat email" style="padding-left:36px" /></div>
+        <div style="position:relative"><span
+            style="position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:14px;opacity:.5;pointer-events:none">🔒</span><input
+            type="password" id="l-password" placeholder="Password" style="padding-left:36px" /></div>
+        <!-- ERROR BOX inline -->
+        <div id="login-error-box"
+          style="display:none;background:rgba(220,60,60,.06);border:1px solid rgba(220,60,60,.2);border-radius:10px;padding:10px 14px;align-items:center;gap:9px">
+          <span style="font-size:18px">🔒</span>
+          <div>
+            <div style="font-size:13px;font-weight:700;color:#b83030" id="login-err-title">Login gagal</div>
+            <div style="font-size:12px;color:#a06060;margin-top:2px" id="login-err-msg">Email atau password salah.</div>
+          </div>
+        </div>
+        <div id="login-err" class="err-text"></div>
+        <button class="btn btn-primary" id="btn-login" onclick="submitLogin()"
+          style="width:100%;justify-content:center;padding:13px;margin-top:4px">Masuk Sekarang 🌿</button>
+        <div id="login-ok"
+          style="display:none;text-align:center;color:var(--green);font-size:13px;font-weight:600;padding:10px;background:rgba(34,160,80,.08);border:1px solid rgba(34,160,80,.2);border-radius:10px">
+          ✅ Berhasil masuk! Selamat datang.</div>
+        <div style="display:flex;align-items:center;gap:10px;margin:2px 0">
+          <div style="flex:1;height:1px;background:var(--border)"></div><span
+            style="font-size:11.5px;color:var(--subtle)">atau</span>
+          <div style="flex:1;height:1px;background:var(--border)"></div>
+        </div>
+        <p style="text-align:center;font-size:13px;color:var(--muted)">Belum punya akun? <a href="#"
+            onclick="switchModal('login','daftar')"
+            style="color:var(--green);font-weight:700;text-decoration:none">Daftar di sini</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MODAL LOGIN GATE (Ikut Program belum login) ===== -->
+  <div class="modal-bg" id="modal-login-gate">
+    <div class="modal-box" style="max-width:400px;text-align:center">
+      <button class="modal-close" onclick="closeModal('login-gate')">✕</button>
+      <div style="font-size:56px;margin-bottom:14px" id="gate-emoji">🌳</div>
+      <h3 style="font-size:1.15rem;font-weight:800;color:var(--text);margin-bottom:8px">Mau ikut program <span
+          id="gate-program-name" style="color:var(--green)"></span>?</h3>
+      <p style="font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:24px">Kamu perlu <strong>masuk</strong>
+        atau <strong>daftar akun</strong> dulu ya!<br />Gratis dan cuma butuh 1 menit 🌿</p>
+      <div style="display:flex;gap:10px;justify-content:center">
+        <button class="btn btn-ghost" style="padding:10px 22px;font-size:13px"
+          onclick="closeModal('login-gate'); localStorage.setItem('pending_program', document.getElementById('gate-program-name').textContent); window.location.href='auth.html';">Masuk</button>
+        <button class="btn btn-primary" style="font-size:13px;padding:10px 22px"
+          onclick="closeModal('login-gate'); localStorage.setItem('pending_program', document.getElementById('gate-program-name').textContent); window.location.href='auth.html?tab=daftar';">Daftar Gratis 🌱</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MODAL DM / PESAN ===== -->
+  <div class="modal-bg" id="modal-dm">
+    <div class="dm-modal-box">
+      <div class="dm-hdr">
+        <span style="font-size:18px">✉️</span>
+        <h4>Pesan</h4>
+        <div class="dm-tabs-wrap">
+          <button class="dm-tab active" onclick="switchDmTab('masuk',this)">📥 Masuk</button>
+          <button class="dm-tab" onclick="switchDmTab('terkirim',this)">📤 Terkirim</button>
+          <button class="dm-tab" onclick="switchDmTab('kirim',this)">✏️ Kirim</button>
+        </div>
+        <button class="modal-close" style="position:static;margin-left:6px" onclick="closeModal('dm')">✕</button>
+      </div>
+
+      <!-- MASUK TAB -->
+      <div id="dm-masuk-pane" class="dm-pane">
+        <div id="dm-list-masuk" class="dm-list"></div>
+        <div id="dm-thread" style="display:none;flex-direction:column;flex:1;overflow:hidden">
+          <div class="dm-thread-hdr">
+            <button class="dm-back" onclick="closeDmThread()">←</button>
+            <div class="dm-av" id="dm-thread-av">🌿</div>
+            <div class="dm-thread-name" id="dm-thread-name">-</div>
+          </div>
+          <div class="dm-msgs" id="dm-msgs"></div>
+          <div class="dm-compose-wrap">
+            <textarea id="dm-reply-txt" placeholder="Tulis balasan..." rows="1"
+              onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendDmReply()}"
+              oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px'"></textarea>
+            <button class="dm-send" onclick="sendDmReply()">➤</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TERKIRIM TAB -->
+      <div id="dm-terkirim-pane" class="dm-pane" style="display:none">
+        <div id="dm-list-terkirim" class="dm-list"></div>
+      </div>
+
+      <!-- KIRIM TAB -->
+      <div id="dm-kirim-pane">
+        <label>Kepada</label>
+        <select id="dm-to"
+          style="background:var(--accent);border:1.5px solid var(--border);border-radius:12px;padding:11px 16px;color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;outline:none">
+          <option value="">Pilih penerima...</option>
+          <option value="admin">🌿 Admin TeensGoGreen</option>
+          <option value="support">🛠️ Tim Support</option>
+          <option value="relawan">🤝 Koordinator Relawan</option>
+        </select>
+        <label>Subjek</label>
+        <input type="text" id="dm-subj" placeholder="Subjek pesan..." />
+        <label>Pesan</label>
+        <textarea id="dm-body-txt" rows="5" placeholder="Tulis pesanmu di sini..."
+          style="resize:none;flex:1"></textarea>
+        <button class="btn btn-primary" onclick="kirimDmBaru()" style="justify-content:center;padding:12px">Kirim Pesan
+          ➤</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- GALERI MODALS -->
+  <div class="modal-bg" id="modal-g1">
+    <div class="modal-box"><button class="modal-close" onclick="closeModal('g1')">✕</button>
+      <div style="font-size:56px;margin-bottom:16px">🌳</div>
+      <h3 style="font-size:1.2rem;font-weight:800;color:var(--text);margin-bottom:8px">Tanam Pohon Bersama — Jakarta
+      </h3><span class="badge" style="margin-bottom:14px">April 2025</span>
+      <p style="font-size:14px;color:var(--muted);line-height:1.75;margin-top:10px">Menanam pohon bersama di Jakarta
+        adalah langkah sederhana yang punya dampak besar bagi lingkungan dan kehidupan masyarakat kota. Di tengah
+        padatnya aktivitas dan tingginya polusi, kegiatan ini menjadi cara nyata untuk menghadirkan udara yang lebih
+        bersih, suhu yang lebih sejuk, serta lingkungan yang lebih sehat.
+        Kegiatan menanam pohon bersama juga mempererat kebersamaan antar warga. Mulai dari pelajar, komunitas, hingga
+        keluarga bisa terlibat langsung dalam aksi ini. Selain memberi manfaat ekologis, kegiatan ini juga menumbuhkan
+        rasa peduli dan tanggung jawab terhadap lingkungan sekitar.
+        Dengan semakin banyak pohon yang ditanam, Jakarta dapat menjadi kota yang lebih hijau dan nyaman untuk
+        ditinggali. Aksi kecil seperti ini, jika dilakukan bersama-sama dan berkelanjutan, mampu membawa perubahan besar
+        bagi masa depan lingkungan.</p>
+    </div>
+  </div>
+  <div class="modal-bg" id="modal-g2">
+    <div class="modal-box"><button class="modal-close" onclick="closeModal('g2')">✕</button>
+      <div style="font-size:56px;margin-bottom:16px">🏖️</div>
+      <h3 style="font-size:1.2rem;font-weight:800;color:var(--text);margin-bottom:8px">Bersih Pantai Kuta — Bali</h3>
+      <span class="badge" style="margin-bottom:14px">Maret 2025</span>
+      <p style="font-size:14px;color:var(--muted);line-height:1.75;margin-top:10px">800 relawan remaja mengangkat 3,4
+        ton sampah dari Pantai Kuta dan Seminyak dalam satu hari.</p>
+    </div>
+  </div>
+  <div class="modal-bg" id="modal-g3">
+    <div class="modal-box"><button class="modal-close" onclick="closeModal('g3')">✕</button>
+      <div style="font-size:56px;margin-bottom:16px">♻️</div>
+      <h3 style="font-size:1.2rem;font-weight:800;color:var(--text);margin-bottom:8px">Workshop Daur Ulang — Surabaya
+      </h3><span class="badge" style="margin-bottom:14px">Februari 2025</span>
+      <p style="font-size:14px;color:var(--muted);line-height:1.75;margin-top:10px">Workshop 2 hari bersama 250 siswa
+        SMP & SMA. Peserta membuat ecobrick, tas dari bungkus kopi, dan pot dari botol plastik.</p>
+    </div>
+  </div>
+  <div class="modal-bg" id="modal-g4">
+    <div class="modal-box"><button class="modal-close" onclick="closeModal('g4')">✕</button>
+      <div style="font-size:56px;margin-bottom:16px">🌱</div>
+      <h3 style="font-size:1.2rem;font-weight:800;color:var(--text);margin-bottom:8px">Green Campus Fest — Bandung</h3>
+      <span class="badge" style="margin-bottom:14px">Januari 2025</span>
+      <p style="font-size:14px;color:var(--muted);line-height:1.75;margin-top:10px">Festival lingkungan tahunan di
+        Gedung Sate. Dihadiri 3.000+ pelajar, pameran karya daur ulang, lomba poster, dan talk show aktivis muda.</p>
+    </div>
+  </div>
+
+  <!-- MODAL KOLEKSI BADGE -->
+  <div class="modal-bg" id="modal-badge-collection">
+    <div class="badge-collection-box">
+      <div class="badge-coll-hdr">
+        <span style="font-size:18px">🏆</span>
+        <h4>Badge & Reward Saya</h4>
+        <button class="modal-close" style="position:static;margin-left:auto"
+          onclick="closeModal('badge-collection')">✕</button>
+      </div>
+      <div class="badge-coll-tabs">
+        <button class="badge-tab active" onclick="switchBadgeTab('koleksi',this)">🎖️ Koleksi</button>
+        <button class="badge-tab" onclick="switchBadgeTab('tukar',this)">🎁 Tukar Badge</button>
+        <button class="badge-tab" onclick="switchBadgeTab('riwayat',this)">📋 Riwayat</button>
+      </div>
+      <div id="badge-tab-koleksi" class="badge-tab-pane">
+        <div id="badge-grid"></div>
+        <div id="badge-empty" class="badge-empty" style="display:none">
+          <div style="font-size:40px;margin-bottom:10px">🌱</div>
+          <div>Belum ada badge nih!<br>Selesaikan program untuk dapat badge.</div>
+        </div>
+        <div id="badge-rank-wrap" style="margin-top:18px"></div>
+      </div>
+      <div id="badge-tab-tukar" class="badge-tab-pane" style="display:none">
+        <div
+          style="font-size:12px;color:var(--muted);margin-bottom:16px;background:var(--accent);padding:11px 14px;border-radius:12px;border:1px solid var(--border)">
+          💡 Tukarkan badge kamu dengan hadiah menarik! Setiap badge = <strong>10 poin</strong>.
+        </div>
+        <div id="reward-list"></div>
+      </div>
+      <div id="badge-tab-riwayat" class="badge-tab-pane" style="display:none">
+        <div id="riwayat-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-tukar-reward" class="modal-bg">
+    <div class="modal-box" style="max-width:420px">
+      <button class="modal-close" onclick="closeModal('tukar-reward')">✕</button>
+      <div id="tukar-reward-content"></div>
+    </div>
+  </div>
+
+
+  <script src="../js/home.js"></script>
+
+  <!-- TERRA AI -->
+<button id="terra-bubble" onclick="terraToggle()" aria-label="Buka Terra AI">
+  <span id="terra-bubble-icon">🌿</span>
+  <span id="terra-notif-dot"></span>
+</button>
+
+<div id="terra-window" class="terra-hidden">
+  <div class="terra-header">
+    <div class="terra-avatar">🌿</div>
+    <div class="terra-header-info">
+      <div class="terra-name">Terra</div>
+      <div class="terra-status"><span class="terra-dot"></span> Online · Asisten TeensGoGreen</div>
+    </div>
+    <button onclick="terraToggle()" class="terra-close">✕</button>
+  </div>
+  <div class="terra-body" id="terra-body"></div>
+  <div class="terra-quick" id="terra-quick">
+    <button class="terra-qr" onclick="terraSend('Program apa saja yang tersedia?')">🌳 Program apa aja?</button>
+    <button class="terra-qr" onclick="terraSend('Bagaimana cara daftar akun?')">📝 Cara daftar</button>
+    <button class="terra-qr" onclick="terraSend('Bagaimana sistem poin di TeensGoGreen?')">🏆 Soal poin</button>
+    <button class="terra-qr" onclick="terraSend('Ada tips menjaga lingkungan?')">♻️ Tips hijau</button>
+  </div>
+  <div class="terra-input-row">
+    <input id="terra-input" class="terra-input" placeholder="Ketik pesan..." onkeydown="if(event.key==='Enter')terraSend()">
+    <button class="terra-send" onclick="terraSend()">&#10148;</button>
+  </div>
+</div>
+
+
+<link rel="stylesheet" href="../css/terra.css">
+<script src="../js/terra.js"></script>
+<script src="../js/testimoni-home-v2.js"></script>
+
+</body>
+
+</html>

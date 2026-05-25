@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Go Green International | Global Initiative for a Sustainable Future</title>
+    <!-- Tailwind CSS v3 + Font Awesome 6 + Google Fonts Inter -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tailwind Custom Overrides (theme extension) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        'green-deep': '#0f3b1c',
+                        'leaf': '#2e8b57',
+                        'mint': '#e6f4ea',
+                        'earth': '#d9c7a7',
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                        'slow-spin': 'spin 20s linear infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-15px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* custom smooth scroll & additional effects */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #ffffff;
+        }
+
+        .bg-leaf-pattern {
+            background-image: radial-gradient(circle at 10% 20%, rgba(46, 139, 86, 0.03) 2%, transparent 2.5%);
+            background-size: 28px 28px;
+        }
+
+        .hover-grow {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .hover-grow:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 25px 30px -12px rgba(0, 0, 0, 0.2);
+        }
+
+        .glow-text {
+            text-shadow: 0 2px 10px rgba(46, 139, 86, 0.3);
+        }
+
+        .counter-number {
+            font-feature-settings: "tnum";
+            font-variant-numeric: tabular-nums;
+        }
+    </style>
+</head>
+
+<body class="font-sans antialiased bg-white text-gray-800">
+
+    <!-- ==================== NAVBAR ==================== -->
+    <nav
+        class="fixed top-0 left-0 w-full z-50 bg-white/90 backdrop-blur-md shadow-sm border-b border-green-100 transition-all duration-300">
+        <div class="container mx-auto px-6 lg:px-8 py-3 flex justify-between items-center flex-wrap">
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-leaf text-3xl text-green-600 animate-pulse"></i>
+                <span
+                    class="text-2xl font-extrabold tracking-tight bg-gradient-to-r from-green-800 to-green-500 bg-clip-text text-transparent">GoGreen<span
+                        class="text-green-700">Global</span></span>
+            </div>
+            <div class="hidden md:flex space-x-8 text-gray-700 font-medium">
+                <a href="#home" class="hover:text-green-600 transition">Home</a>
+                <a href="#impact" class="hover:text-green-600 transition">Impact</a>
+                <a href="#initiatives" class="hover:text-green-600 transition">Initiatives</a>
+                <a href="#pledge" class="hover:text-green-600 transition">Take Pledge</a>
+                <a href="#stats" class="hover:text-green-600 transition">Global Stats</a>
+            </div>
+            <div class="flex gap-3">
+                <a href="#join"
+                    class="hidden md:inline-block bg-green-700 text-white px-5 py-2 rounded-full text-sm font-semibold hover:bg-green-800 transition shadow-md">Join
+                    Movement <i class="fas fa-globe-americas ml-1"></i></a>
+                <button id="mobileMenuBtn" class="md:hidden text-2xl text-green-700 focus:outline-none">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu (hidden by default) -->
+        <div id="mobileMenu"
+            class="md:hidden hidden bg-white/95 backdrop-blur-md border-t border-green-100 pb-4 px-6 flex flex-col space-y-4 text-center">
+            <a href="#home" class="py-2 text-gray-700 hover:text-green-600 transition">Home</a>
+            <a href="#impact" class="py-2 text-gray-700 hover:text-green-600 transition">Impact</a>
+            <a href="#initiatives" class="py-2 text-gray-700 hover:text-green-600 transition">Initiatives</a>
+            <a href="#pledge" class="py-2 text-gray-700 hover:text-green-600 transition">Take Pledge</a>
+            <a href="#stats" class="py-2 text-gray-700 hover:text-green-600 transition">Global Stats</a>
+            <a href="#join" class="bg-green-600 text-white px-4 py-2 rounded-full font-semibold">Join Now</a>
+        </div>
+    </nav>
+
+    <main class="overflow-hidden">
+        <!-- ==================== HERO SECTION ==================== -->
+        <section id="home"
+            class="relative pt-32 pb-20 md:pt-40 md:pb-28 bg-gradient-to-br from-[#f1fbe9] via-white to-[#e2f3e4]">
+            <div class="container mx-auto px-6 lg:px-8 relative z-10">
+                <div class="flex flex-col lg:flex-row items-center gap-12">
+                    <div class="flex-1 text-center lg:text-left animate-[fadeInUp_0.6s_ease-out]">
+                        <div
+                            class="inline-flex items-center gap-2 bg-green-100 text-green-800 px-4 py-1.5 rounded-full text-sm font-semibold mb-6">
+                            <i class="fas fa-earth-asia text-green-600"></i> <span>UN SDG • Climate Action Now</span>
+                        </div>
+                        <h1 class="text-4xl md:text-6xl font-extrabold leading-tight tracking-tight text-gray-900">
+                            One Planet.<br>
+                            <span
+                                class="bg-gradient-to-r from-green-700 to-emerald-600 bg-clip-text text-transparent">Green
+                                Future.</span>
+                        </h1>
+                        <p class="text-lg md:text-xl text-gray-600 mt-6 max-w-2xl mx-auto lg:mx-0">
+                            Join the international movement empowering communities, restoring ecosystems, and building a
+                            carbon-neutral world by 2030.
+                        </p>
+                        <div class="flex flex-wrap justify-center lg:justify-start gap-4 mt-8">
+                            <a href="#pledge"
+                                class="bg-green-700 hover:bg-green-800 text-white font-semibold px-8 py-3 rounded-full transition shadow-lg flex items-center gap-2"><i
+                                    class="fas fa-hand-peace"></i> Take the Pledge</a>
+                            <a href="#impact"
+                                class="border-2 border-green-600 text-green-700 hover:bg-green-50 px-8 py-3 rounded-full font-semibold transition flex items-center gap-2"><i
+                                    class="fas fa-chart-line"></i> See Impact</a>
+                        </div>
+                    </div>
+                    <div class="flex-1 relative flex justify-center">
+                        <div class="relative w-72 h-72 md:w-96 md:h-96 animate-float">
+                            <div class="absolute inset-0 bg-green-200/40 rounded-full blur-3xl"></div>
+                            <img src="https://cdn-icons-png.flaticon.com/512/4782/4782868.png" alt="Earth with leaves"
+                                class="relative z-10 w-full h-full object-contain drop-shadow-2xl">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-none">
+                <svg class="relative block w-full h-12 md:h-16" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                    <path
+                        d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z"
+                        fill="#e6f4ea" opacity="0.8"></path>
+                </svg>
+            </div>
+        </section>
+
+        <!-- ==================== IMPACT STATS COUNTER ==================== -->
+        <section id="stats" class="py-16 bg-white">
+            <div class="container mx-auto px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="text-green-600 font-semibold tracking-wide uppercase text-sm">Global footprint</span>
+                    <h2 class="text-3xl md:text-4xl font-bold mt-2 text-gray-900">Our Collective Impact Worldwide</h2>
+                    <p class="text-gray-500 mt-4">Real results from 87 countries, powered by local changemakers like
+                        you.</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div
+                        class="bg-gradient-to-br from-green-50 to-white rounded-2xl p-8 text-center shadow-md border border-green-100 hover-grow transition">
+                        <i class="fas fa-tree text-5xl text-green-600 mb-4"></i>
+                        <div class="text-4xl md:text-5xl font-black text-green-800 counter-number" data-target="124">0
+                        </div>
+                        <p class="text-gray-600 font-medium mt-2">Million+ Trees Planted</p>
+                    </div>
+                    <div
+                        class="bg-gradient-to-br from-green-50 to-white rounded-2xl p-8 text-center shadow-md border border-green-100 hover-grow">
+                        <i class="fas fa-solar-panel text-5xl text-green-600 mb-4"></i>
+                        <div class="text-4xl md:text-5xl font-black text-green-800 counter-number" data-target="487">0
+                        </div>
+                        <p class="text-gray-600 font-medium mt-2">MW Clean Energy Installed</p>
+                    </div>
+                    <div
+                        class="bg-gradient-to-br from-green-50 to-white rounded-2xl p-8 text-center shadow-md border border-green-100 hover-grow">
+                        <i class="fas fa-water text-5xl text-green-600 mb-4"></i>
+                        <div class="text-4xl md:text-5xl font-black text-green-800 counter-number" data-target="15.8">0
+                        </div>
+                        <p class="text-gray-600 font-medium mt-2">Million Tonnes CO₂ Reduced</p>
+                    </div>
+                    <div
+                        class="bg-gradient-to-br from-green-50 to-white rounded-2xl p-8 text-center shadow-md border border-green-100 hover-grow">
+                        <i class="fas fa-users text-5xl text-green-600 mb-4"></i>
+                        <div class="text-4xl md:text-5xl font-black text-green-800 counter-number" data-target="2.4">0
+                        </div>
+                        <p class="text-gray-600 font-medium mt-2">Million Active Volunteers</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== INITIATIVES SECTION ==================== -->
+        <section id="initiatives" class="py-20 bg-mint bg-opacity-30" style="background-color: #f3faf0;">
+            <div class="container mx-auto px-6 lg:px-8">
+                <div class="text-center mb-14">
+                    <i class="fas fa-seedling text-green-600 text-3xl mb-2"></i>
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900">Flagship Initiatives</h2>
+                    <p class="text-gray-500 max-w-2xl mx-auto mt-3">Driving climate action through reforestation,
+                        circular economy, and youth leadership.</p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div
+                        class="bg-white rounded-2xl shadow-lg overflow-hidden transition-all hover:shadow-xl hover-grow">
+                        <div class="h-48 bg-green-700 flex items-center justify-center"><i
+                                class="fas fa-globe-africa text-6xl text-white opacity-80"></i></div>
+                        <div class="p-6">
+                            <h3 class="text-2xl font-bold text-green-800">Great Green Wall</h3>
+                            <p class="text-gray-500 mt-2">Reviving 100M hectares across Sahel & Sahara, restoring
+                                biodiversity and livelihoods.</p>
+                            <a href="#"
+                                class="inline-flex items-center text-green-700 font-semibold mt-4 hover:underline">Learn
+                                more <i class="fas fa-arrow-right ml-1"></i></a>
+                        </div>
+                    </div>
+                    <div
+                        class="bg-white rounded-2xl shadow-lg overflow-hidden transition-all hover:shadow-xl hover-grow">
+                        <div class="h-48 bg-emerald-600 flex items-center justify-center"><i
+                                class="fas fa-recycle text-6xl text-white opacity-80"></i></div>
+                        <div class="p-6">
+                            <h3 class="text-2xl font-bold text-green-800">Zero Waste Cities</h3>
+                            <p class="text-gray-500 mt-2">Partnering with 50+ municipalities to achieve 80% waste
+                                diversion & circular economy systems.</p>
+                            <a href="#"
+                                class="inline-flex items-center text-green-700 font-semibold mt-4 hover:underline">Discover
+                                <i class="fas fa-arrow-right ml-1"></i></a>
+                        </div>
+                    </div>
+                    <div
+                        class="bg-white rounded-2xl shadow-lg overflow-hidden transition-all hover:shadow-xl hover-grow">
+                        <div class="h-48 bg-lime-700 flex items-center justify-center"><i
+                                class="fas fa-chalkboard-user text-6xl text-white opacity-80"></i></div>
+                        <div class="p-6">
+                            <h3 class="text-2xl font-bold text-green-800">Youth Climate Corps</h3>
+                            <p class="text-gray-500 mt-2">Empowering 1M young leaders with green skills, grants, and
+                                global mentorship.</p>
+                            <a href="#"
+                                class="inline-flex items-center text-green-700 font-semibold mt-4 hover:underline">Join
+                                program <i class="fas fa-arrow-right ml-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PLEDGE / JOIN SECTION (Interactive Form) ==================== -->
+        <section id="pledge" class="py-20 bg-white relative">
+            <div class="container mx-auto px-6 lg:px-8 max-w-5xl">
+                <div
+                    class="bg-gradient-to-br from-green-50 to-emerald-50 rounded-3xl shadow-xl p-8 md:p-12 border border-green-200">
+                    <div class="text-center mb-8">
+                        <i class="fas fa-leaf text-green-600 text-4xl"></i>
+                        <h2 class="text-3xl md:text-4xl font-bold mt-2 text-gray-800">Take the Global Green Pledge</h2>
+                        <p class="text-gray-600 mt-3 max-w-xl mx-auto">Join 2.4 million citizens worldwide. Commit to
+                            one or more actions today.</p>
+                    </div>
+                    <form id="pledgeForm" class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Full Name</label>
+                            <input type="text" id="name" required
+                                class="w-full px-5 py-3 rounded-xl border border-gray-300 focus:border-green-500 focus:ring-2 focus:ring-green-200 outline-none transition"
+                                placeholder="e.g., Maria Gonzalez">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Email Address</label>
+                            <input type="email" id="email" required
+                                class="w-full px-5 py-3 rounded-xl border border-gray-300 focus:border-green-500 focus:ring-2 focus:ring-green-200 outline-none transition"
+                                placeholder="maria@example.com">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-gray-700 font-semibold mb-2">I pledge to (select at least
+                                one)</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-1">
+                                <label
+                                    class="flex items-center gap-2 bg-white p-3 rounded-xl border border-green-200 cursor-pointer hover:bg-green-50"><input
+                                        type="checkbox" value="Plant trees" class="w-5 h-5 text-green-600"> 🌱 Plant 50
+                                    trees/year</label>
+                                <label
+                                    class="flex items-center gap-2 bg-white p-3 rounded-xl border border-green-200 cursor-pointer hover:bg-green-50"><input
+                                        type="checkbox" value="Reduce plastic" class="w-5 h-5 text-green-600"> ♻️ Reduce
+                                    single-use plastic</label>
+                                <label
+                                    class="flex items-center gap-2 bg-white p-3 rounded-xl border border-green-200 cursor-pointer hover:bg-green-50"><input
+                                        type="checkbox" value="Advocate" class="w-5 h-5 text-green-600"> 📢 Advocate for
+                                    climate policies</label>
+                            </div>
+                        </div>
+                        <div class="md:col-span-2">
+                            <button type="submit"
+                                class="w-full bg-green-700 hover:bg-green-800 text-white font-bold py-3 rounded-xl transition shadow-md flex justify-center items-center gap-2 text-lg"><i
+                                    class="fas fa-globe"></i> Commit to Green Future</button>
+                        </div>
+                    </form>
+                    <div id="pledgeMessage" class="mt-6 text-center text-green-800 font-semibold hidden transition-all">
+                    </div>
+                    <p class="text-xs text-gray-400 text-center mt-6">Together we rise — every pledge counts toward
+                        UNEP’s #GenerationRestoration.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== UPCOMING EVENTS / CTA ==================== -->
+        <section id="join" class="py-20 bg-green-900 text-white">
+            <div class="container mx-auto px-6 lg:px-8 text-center">
+                <i class="fas fa-calendar-alt text-5xl text-green-300 mb-5"></i>
+                <h2 class="text-4xl font-bold mb-4">Global Climate Week 2026</h2>
+                <p class="text-lg max-w-2xl mx-auto opacity-90">Join virtual & in-person events across 6 continents.
+                    From tree planting to policy workshops — be the change.</p>
+                <div class="flex flex-wrap justify-center gap-5 mt-8">
+                    <a href="#"
+                        class="bg-white text-green-800 font-bold px-8 py-3 rounded-full hover:bg-gray-100 transition shadow-lg">Register
+                        for free <i class="fas fa-arrow-right ml-1"></i></a>
+                    <a href="#"
+                        class="border-2 border-white text-white font-semibold px-8 py-3 rounded-full hover:bg-green-800 transition">Become
+                        a partner</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== FOOTER ==================== -->
+        <footer class="bg-gray-900 text-gray-300 py-12">
+            <div class="container mx-auto px-6 lg:px-8 grid gap-8 md:grid-cols-4">
+                <div>
+                    <div class="flex items-center gap-2 text-white text-2xl font-bold"><i
+                            class="fas fa-leaf text-green-400"></i>GoGreenGlobal</div>
+                    <p class="mt-3 text-sm">International coalition for climate justice & ecological restoration.</p>
+                    <div class="flex space-x-4 mt-4">
+                        <a href="#" class="hover:text-green-400 text-xl"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="hover:text-green-400 text-xl"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="hover:text-green-400 text-xl"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white mb-3">Actions</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-green-300">Take pledge</a></li>
+                        <li><a href="#" class="hover:text-green-300">Volunteer</a></li>
+                        <li><a href="#" class="hover:text-green-300">Donate</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white mb-3">Resources</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-green-300">Climate Education</a></li>
+                        <li><a href="#" class="hover:text-green-300">Carbon calculator</a></li>
+                        <li><a href="#" class="hover:text-green-300">Annual report 2025</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white mb-3">Newsletter</h4>
+                    <p class="text-sm">Stay updated on global green wins.</p>
+                    <div class="mt-3 flex"><input type="email" placeholder="Your email"
+                            class="px-4 py-2 rounded-l-full w-full text-gray-800"><button
+                            class="bg-green-600 px-4 rounded-r-full hover:bg-green-500"><i
+                                class="fas fa-paper-plane"></i></button></div>
+                </div>
+            </div>
+            <div class="text-center text-gray-500 text-sm pt-10 border-t border-gray-800 mt-8 container mx-auto">
+                © 2026 Go Green International — United for a regenerative earth. 🌍
+            </div>
+        </footer>
+    </main>
+
+    <!-- JavaScript: Counters + Mobile Menu + Pledge Form -->
+    <script>
+        // Mobile menu toggle
+        const mobileBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        if (mobileBtn && mobileMenu) {
+            mobileBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+        }
+
+        // Close mobile menu on anchor click
+        document.querySelectorAll('#mobileMenu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Number counter animation with scroll trigger
+        const counters = document.querySelectorAll('.counter-number');
+        let started = false;
+
+        function startCounters() {
+            counters.forEach(counter => {
+                const updateCounter = () => {
+                    const target = parseFloat(counter.getAttribute('data-target'));
+                    let current = parseFloat(counter.innerText);
+                    if (isNaN(current)) current = 0;
+                    const increment = target / 45;
+                    if (current < target) {
+                        let newVal = current + increment;
+                        if (newVal > target) newVal = target;
+                        if (Number.isInteger(target)) {
+                            counter.innerText = Math.floor(newVal);
+                        } else {
+                            counter.innerText = newVal.toFixed(1);
+                        }
+                        setTimeout(updateCounter, 20);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                updateCounter();
+            });
+        }
+
+        // Intersection Observer for stats section
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !started) {
+                    started = true;
+                    startCounters();
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const statsSection = document.getElementById('stats');
+        if (statsSection) observer.observe(statsSection);
+
+        // Pledge form handler (interactive + display message)
+        const pledgeForm = document.getElementById('pledgeForm');
+        const pledgeMessageDiv = document.getElementById('pledgeMessage');
+
+        if (pledgeForm) {
+            pledgeForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+                const nameInput = document.getElementById('name');
+                const emailInput = document.getElementById('email');
+                const checkboxes = document.querySelectorAll('#pledgeForm input[type="checkbox"]');
+                let selectedActions = [];
+                checkboxes.forEach(cb => {
+                    if (cb.checked) selectedActions.push(cb.value);
+                });
+
+                const name = nameInput.value.trim();
+                const email = emailInput.value.trim();
+
+                if (!name || !email) {
+                    pledgeMessageDiv.innerHTML = '⚠️ Please fill in both name and email to take the pledge.';
+                    pledgeMessageDiv.classList.remove('hidden', 'text-green-800');
+                    pledgeMessageDiv.classList.add('text-red-700', 'bg-red-50', 'p-3', 'rounded-xl');
+                    setTimeout(() => pledgeMessageDiv.classList.add('hidden'), 3000);
+                    return;
+                }
+                if (selectedActions.length === 0) {
+                    pledgeMessageDiv.innerHTML = '🌿 Please select at least one green action to pledge.';
+                    pledgeMessageDiv.classList.remove('hidden', 'text-green-800');
+                    pledgeMessageDiv.classList.add('text-amber-700', 'bg-amber-50', 'p-3', 'rounded-xl');
+                    setTimeout(() => pledgeMessageDiv.classList.add('hidden'), 3000);
+                    return;
+                }
+
+                // simulate submission success
+                pledgeMessageDiv.innerHTML = `✨ Thank you ${name}! You’ve joined the global movement. Check your inbox (${email}) for your green starter kit. Together for our planet! ✨`;
+                pledgeMessageDiv.classList.remove('hidden', 'text-red-700', 'text-amber-700', 'bg-red-50', 'bg-amber-50');
+                pledgeMessageDiv.classList.add('text-green-800', 'bg-green-100', 'p-4', 'rounded-xl', 'font-bold');
+                pledgeForm.reset();
+
+                // hide message after 5 seconds
+                setTimeout(() => {
+                    pledgeMessageDiv.classList.add('hidden');
+                }, 5500);
+            });
+        }
+
+        // Smooth scroll for all anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const targetId = this.getAttribute('href');
+                if (targetId === "#" || targetId === "") return;
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    e.preventDefault();
+                    targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // prefill any missing counters (edge)
+        if (!started && window.innerHeight > 1000) {
+            // fallback if stats visible on load
+            const statsRect = statsSection?.getBoundingClientRect();
+            if (statsRect && statsRect.top < window.innerHeight - 100) {
+                startCounters();
+                started = true;
+            }
+        }
+    </script>
+</body>
+
+</html>

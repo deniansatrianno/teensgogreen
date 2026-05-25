@@ -1,0 +1,282 @@
+/* =============================================
+   TERRA AI CHATBOT — terra.css
+   ============================================= */
+
+#terra-bubble {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #5E8B77;
+  border: none;
+  cursor: pointer;
+  font-size: 26px;
+  box-shadow: 0 6px 24px rgba(94,139,119,.45);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform .25s cubic-bezier(.22,1,.36,1), box-shadow .25s;
+  animation: terraPop .5s cubic-bezier(.22,1,.36,1);
+}
+#terra-bubble:hover {
+  transform: scale(1.1);
+  box-shadow: 0 10px 32px rgba(94,139,119,.55);
+}
+
+@keyframes terraPop {
+  from { transform: scale(0); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+#terra-notif-dot {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 13px;
+  height: 13px;
+  background: #E24B4A;
+  border-radius: 50%;
+  border: 2.5px solid white;
+  display: none;
+}
+
+/* Chat window */
+#terra-window {
+  position: fixed;
+  bottom: 100px;
+  right: 28px;
+  width: 340px;
+  max-height: 520px;
+  background: white;
+  border-radius: 22px;
+  border: 0.5px solid rgba(94,139,119,.18);
+  box-shadow: 0 16px 56px rgba(94,139,119,.18), 0 2px 8px rgba(0,0,0,.05);
+  display: flex;
+  flex-direction: column;
+  z-index: 9998;
+  overflow: hidden;
+  transition: opacity .25s, transform .25s cubic-bezier(.22,1,.36,1);
+  transform-origin: bottom right;
+}
+#terra-window.terra-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.92) translateY(12px);
+}
+
+/* Header */
+.terra-header {
+  background: #5E8B77;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.terra-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+.terra-header-info { flex: 1; }
+.terra-name {
+  font-size: 14px;
+  font-weight: 800;
+  color: white;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+.terra-status {
+  font-size: 11px;
+  color: rgba(255,255,255,.78);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 1px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+.terra-dot {
+  width: 6px;
+  height: 6px;
+  background: #7CFC00;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.terra-close {
+  background: none;
+  border: none;
+  color: rgba(255,255,255,.75);
+  cursor: pointer;
+  font-size: 18px;
+  padding: 0;
+  line-height: 1;
+  transition: color .2s;
+}
+.terra-close:hover { color: white; }
+
+/* Chat body */
+.terra-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #f8faf9;
+  min-height: 200px;
+}
+.terra-body::-webkit-scrollbar { width: 4px; }
+.terra-body::-webkit-scrollbar-thumb { background: rgba(94,139,119,.25); border-radius: 99px; }
+
+/* Messages */
+.terra-msg {
+  max-width: 88%;
+  display: flex;
+  flex-direction: column;
+}
+.terra-msg.terra-ai  { align-self: flex-start; }
+.terra-msg.terra-user { align-self: flex-end; }
+
+.terra-bubble-msg {
+  padding: 9px 13px;
+  border-radius: 16px;
+  font-size: 13px;
+  line-height: 1.55;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+.terra-ai .terra-bubble-msg {
+  background: white;
+  color: #2D433A;
+  border: 0.5px solid rgba(94,139,119,.15);
+  border-bottom-left-radius: 4px;
+}
+.terra-user .terra-bubble-msg {
+  background: #5E8B77;
+  color: white;
+  border-bottom-right-radius: 4px;
+}
+.terra-time {
+  font-size: 10px;
+  color: #94B0A5;
+  margin-top: 3px;
+  padding: 0 4px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+.terra-user .terra-time { text-align: right; }
+
+/* Typing indicator */
+.terra-typing {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  padding: 10px 13px;
+  background: white;
+  border-radius: 16px;
+  border: 0.5px solid rgba(94,139,119,.15);
+  width: fit-content;
+  border-bottom-left-radius: 4px;
+  align-self: flex-start;
+}
+.terra-typing span {
+  width: 6px;
+  height: 6px;
+  background: #94B0A5;
+  border-radius: 50%;
+  animation: terraBounce 1.2s infinite;
+}
+.terra-typing span:nth-child(2) { animation-delay: .2s; }
+.terra-typing span:nth-child(3) { animation-delay: .4s; }
+@keyframes terraBounce {
+  0%,60%,100% { transform: translateY(0); }
+  30% { transform: translateY(-5px); }
+}
+
+/* Quick replies */
+.terra-quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 12px;
+  border-top: 0.5px solid rgba(94,139,119,.1);
+  background: #f8faf9;
+  flex-shrink: 0;
+}
+.terra-qr {
+  background: white;
+  border: 1px solid rgba(94,139,119,.28);
+  color: #5E8B77;
+  border-radius: 99px;
+  padding: 5px 11px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .15s;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  white-space: nowrap;
+}
+.terra-qr:hover {
+  background: #5E8B77;
+  color: white;
+  border-color: #5E8B77;
+}
+
+/* Input */
+.terra-input-row {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px;
+  border-top: 0.5px solid rgba(94,139,119,.12);
+  background: white;
+  flex-shrink: 0;
+}
+.terra-input {
+  flex: 1;
+  border: 0.5px solid rgba(94,139,119,.22);
+  border-radius: 99px;
+  padding: 8px 14px;
+  font-size: 13px;
+  outline: none;
+  color: #2D433A;
+  background: #f8faf9;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  transition: border .2s, box-shadow .2s;
+}
+.terra-input:focus {
+  border-color: #5E8B77;
+  box-shadow: 0 0 0 3px rgba(94,139,119,.1);
+  background: white;
+}
+.terra-input::placeholder { color: #94B0A5; }
+.terra-send {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #5E8B77;
+  border: none;
+  cursor: pointer;
+  color: white;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background .2s, transform .15s;
+}
+.terra-send:hover {
+  background: #4A6D5F;
+  transform: scale(1.08);
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  #terra-window { width: calc(100vw - 32px); right: 16px; bottom: 90px; }
+  #terra-bubble { right: 16px; bottom: 16px; }
+}
