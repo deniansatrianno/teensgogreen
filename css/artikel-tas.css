@@ -1,0 +1,214 @@
+    :root {
+      --bg: #0a1a0f;
+      --surface: #0f2318;
+      --card: #132b1c;
+      --border: rgba(110, 200, 120, .12);
+      --green: #3ecf6e;
+      --green-dim: #2aad56;
+      --green-faint: rgba(62, 207, 110, .08);
+      --text: #e8f2e9;
+      --muted: #7aab87;
+      --subtle: #3d6b4a;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh
+    }
+
+    h1,
+    h2,
+    h3,
+    .serif {
+      font-family: 'Playfair Display', serif
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 100px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      background: rgba(62, 207, 110, .1);
+      color: var(--green);
+      border: 1px solid rgba(62, 207, 110, .2)
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 28px;
+      border-radius: 100px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      border: none;
+      transition: all .25s;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: .01em;
+      text-decoration: none
+    }
+
+    .btn-primary {
+      background: var(--green);
+      color: #0a1a0f
+    }
+
+    .btn-primary:hover {
+      background: #4fda7e;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(62, 207, 110, .25)
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--green);
+      border: 1.5px solid var(--green)
+    }
+
+    .btn-ghost:hover {
+      background: var(--green-faint)
+    }
+
+    .tip-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 24px;
+      border-left: 3px solid var(--green);
+      transition: border-color .3s, transform .3s
+    }
+
+    .tip-card:hover {
+      border-color: rgba(62, 207, 110, .4);
+      transform: translateY(-3px)
+    }
+
+    .jenis-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      transition: border-color .3s, transform .3s
+    }
+
+    .jenis-card:hover {
+      border-color: rgba(62, 207, 110, .3);
+      transform: translateY(-3px)
+    }
+
+    .label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--green)
+    }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.6rem;
+      font-weight: 900;
+      color: var(--green);
+      line-height: 1
+    }
+
+    .progress {
+      height: 5px;
+      background: rgba(255, 255, 255, .07);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 10px
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--green-dim), var(--green));
+      border-radius: 99px
+    }
+
+    nav {
+      background: rgba(10, 26, 15, .85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100
+    }
+
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border)
+    }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .8s ease, transform .8s ease
+    }
+
+    .fade-up.show {
+      opacity: 1;
+      transform: none
+    }
+
+    .badge-float {
+      animation: float 3s ease-in-out infinite
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0)
+      }
+
+      50% {
+        transform: translateY(-8px)
+      }
+    }
+
+    .hero-glow {
+      position: absolute;
+      width: 700px;
+      height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(62, 207, 110, .07) 0%, transparent 70%);
+      pointer-events: none;
+      left: 50%;
+      transform: translateX(-50%);
+      top: -60px
+    }
+
+    .quote-block {
+      border-left: 3px solid var(--green);
+      padding: 24px 28px;
+      background: var(--green-faint);
+      border-radius: 0 16px 16px 0
+    }
+
+    .section-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 24px
+    }
+
+    section {
+      padding: 72px 0
+    }
+  

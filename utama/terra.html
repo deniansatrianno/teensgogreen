@@ -1,0 +1,38 @@
+<!-- =============================================
+     TERRA AI — Paste ini sebelum </body> di home.html
+     ============================================= -->
+
+<!-- Bubble button -->
+<button id="terra-bubble" onclick="terraToggle()" aria-label="Buka Terra AI">
+  <span id="terra-bubble-icon">🌿</span>
+  <span id="terra-notif-dot"></span>
+</button>
+
+<!-- Chat window -->
+<div id="terra-window" class="terra-hidden">
+  <div class="terra-header">
+    <div class="terra-avatar">🌿</div>
+    <div class="terra-header-info">
+      <div class="terra-name">Terra</div>
+      <div class="terra-status"><span class="terra-dot"></span> Online · Asisten TeensGoGreen</div>
+    </div>
+    <button onclick="terraToggle()" class="terra-close" aria-label="Tutup">✕</button>
+  </div>
+
+  <div class="terra-body" id="terra-body"></div>
+
+  <div class="terra-quick" id="terra-quick">
+    <button class="terra-qr" onclick="terraSend('Program apa saja yang tersedia?')">🌳 Program apa aja?</button>
+    <button class="terra-qr" onclick="terraSend('Bagaimana cara daftar akun?')">📝 Cara daftar</button>
+    <button class="terra-qr" onclick="terraSend('Bagaimana sistem poin di TeensGoGreen?')">🏆 Soal poin</button>
+    <button class="terra-qr" onclick="terraSend('Ada tips menjaga lingkungan?')">♻️ Tips hijau</button>
+  </div>
+
+  <div class="terra-input-row">
+    <input id="terra-input" class="terra-input" placeholder="Ketik pesan..." onkeydown="if(event.key==='Enter')terraSend()">
+    <button class="terra-send" onclick="terraSend()" aria-label="Kirim">&#10148;</button>
+  </div>
+</div>
+
+<link rel="stylesheet" href="../css/terra.css">
+<script src="../js/terra.js"></script>

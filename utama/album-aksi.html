@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Album Aksi Nyata — TeensGoGreen Indonesia 🌿</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <style>
+        :root {
+            --bg: #0a1a0f;
+            --surface: #0f2318;
+            --card: #132b1c;
+            --border: rgba(110, 200, 120, .12);
+            --green: #3ecf6e;
+            --green-dim: #2aad56;
+            --green-faint: rgba(62, 207, 110, .08);
+            --text: #e8f2e9;
+            --muted: #7aab87;
+            --subtle: #3d6b4a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden
+        }
+
+        h1,
+        h2,
+        h3,
+        .serif {
+            font-family: 'Playfair Display', serif
+        }
+
+        /* NAV */
+        nav {
+            background: rgba(10, 26, 15, .88);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 0 24px;
+        }
+
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 0
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none
+        }
+
+        .logo-icon {
+            width: 34px;
+            height: 34px;
+            background: var(--green);
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            color: var(--text);
+            font-size: 1rem
+        }
+
+        .logo-text span {
+            color: var(--green)
+        }
+
+        .nav-back {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--muted);
+            text-decoration: none;
+            transition: color .2s;
+            padding: 7px 14px;
+            border-radius: 100px;
+            border: 1.5px solid var(--border)
+        }
+
+        .nav-back:hover {
+            color: var(--green);
+            border-color: rgba(62, 207, 110, .3)
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 14px;
+            border-radius: 100px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+            background: rgba(62, 207, 110, .1);
+            color: var(--green);
+            border: 1px solid rgba(62, 207, 110, .2)
+        }
+
+        /* HERO */
+        .hero {
+            padding: 80px 24px 60px;
+            position: relative;
+            overflow: hidden;
+            text-align: center
+        }
+
+        .hero-glow {
+            position: absolute;
+            top: -120px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(62, 207, 110, .1), transparent 65%);
+            pointer-events: none
+        }
+
+        .hero-title {
+            font-size: clamp(2.2rem, 5vw, 3.6rem);
+            font-weight: 900;
+            line-height: 1.15;
+            margin: 16px 0
+        }
+
+        .hero-title em {
+            color: var(--green);
+            font-style: italic
+        }
+
+        .hero-sub {
+            font-size: 1rem;
+            color: var(--muted);
+            max-width: 480px;
+            margin: 0 auto;
+            line-height: 1.75
+        }
+
+        /* STATS BAR */
+        .stats-bar {
+            display: flex;
+            justify-content: center;
+            gap: 0;
+            margin: 40px auto;
+            max-width: 640px;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            background: var(--surface)
+        }
+
+        .stat-cell {
+            flex: 1;
+            padding: 20px;
+            text-align: center;
+            border-right: 1px solid var(--border)
+        }
+
+        .stat-cell:last-child {
+            border-right: none
+        }
+
+        .stat-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--green);
+            line-height: 1
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: var(--muted);
+            font-weight: 600;
+            margin-top: 4px;
+            text-transform: uppercase;
+            letter-spacing: .05em
+        }
+
+        /* FILTER BAR */
+        .filter-section {
+            max-width: 1200px;
+            margin: 0 auto 40px;
+            padding: 0 24px
+        }
+
+        .filter-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center
+        }
+
+        .filter-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: .06em;
+            margin-right: 4px
+        }
+
+        .filter-chip {
+            padding: 7px 16px;
+            border-radius: 100px;
+            border: 1.5px solid var(--border);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all .2s;
+            background: transparent;
+            color: var(--muted);
+            font-family: 'Plus Jakarta Sans', sans-serif
+        }
+
+        .filter-chip:hover {
+            border-color: rgba(62, 207, 110, .3);
+            color: var(--text)
+        }
+
+        .filter-chip.active {
+            background: var(--green);
+            color: #0a1a0f;
+            border-color: var(--green)
+        }
+
+        .search-wrap {
+            margin-left: auto;
+            position: relative
+        }
+
+        .search-input {
+            background: var(--green-faint);
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            padding: 8px 16px 8px 36px;
+            font-size: 13px;
+            color: var(--text);
+            outline: none;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            width: 200px;
+            transition: border .2s, width .3s
+        }
+
+        .search-input:focus {
+            border-color: rgba(62, 207, 110, .4);
+            width: 240px
+        }
+
+        .search-input::placeholder {
+            color: var(--subtle)
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 13px;
+            pointer-events: none;
+            opacity: .6
+        }
+
+        /* FEATURED ROW */
+        .featured-section {
+            max-width: 1200px;
+            margin: 0 auto 48px;
+            padding: 0 24px
+        }
+
+        .section-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border)
+        }
+
+        .featured-grid {
+            display: grid;
+            grid-template-columns: 1.6fr 1fr;
+            grid-template-rows: auto auto;
+            gap: 16px
+        }
+
+        .feat-card {
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            background: var(--card);
+            border: 1px solid var(--border)
+        }
+
+        .feat-card:hover .feat-overlay {
+            opacity: 1
+        }
+
+        .feat-card:hover .feat-img-wrap img {
+            transform: scale(1.05)
+        }
+
+        .feat-main {
+            grid-row: 1/3
+        }
+
+        .feat-img-wrap {
+            overflow: hidden;
+            height: 100%;
+            min-height: 280px;
+            background: linear-gradient(135deg, #1a3d22, #0f2318)
+        }
+
+        .feat-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .5s ease;
+            display: block
+        }
+
+        .feat-img-wrap .feat-emoji {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            height: 100%;
+            min-height: 280px
+        }
+
+        .feat-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(10, 26, 15, .95) 0%, rgba(10, 26, 15, .4) 50%, transparent 100%);
+            opacity: .85;
+            transition: opacity .3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 24px;
+        }
+
+        .feat-category {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--green);
+            margin-bottom: 6px
+        }
+
+        .feat-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text);
+            line-height: 1.3;
+            margin-bottom: 6px
+        }
+
+        .feat-main .feat-title {
+            font-size: 1.6rem
+        }
+
+        .feat-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 12px;
+            color: var(--muted)
+        }
+
+        .feat-dot {
+            width: 3px;
+            height: 3px;
+            background: var(--subtle);
+            border-radius: 50%
+        }
+
+        /* MAIN GRID */
+        .grid-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px 80px
+        }
+
+        .album-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px
+        }
+
+        .album-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: border-color .3s, transform .3s, box-shadow .3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .album-card:hover {
+            border-color: rgba(62, 207, 110, .35);
+            transform: translateY(-5px);
+            box-shadow: 0 16px 48px rgba(0, 0, 0, .35)
+        }
+
+        .album-card:hover .album-thumb img {
+            transform: scale(1.06)
+        }
+
+        .album-card:hover .album-thumb .card-emoji {
+            transform: scale(1.1)
+        }
+
+        .album-thumb {
+            height: 180px;
+            overflow: hidden;
+            position: relative;
+            background: linear-gradient(135deg, #1a3d22, #0d2015);
+            flex-shrink: 0
+        }
+
+        .album-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .5s ease;
+            display: block
+        }
+
+        .album-thumb .card-emoji {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 64px;
+            transition: transform .4s ease
+        }
+
+        .album-thumb-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, transparent 40%, rgba(10, 26, 15, .7) 100%)
+        }
+
+        .album-cat-tag {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            padding: 4px 10px;
+            border-radius: 100px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .07em;
+            text-transform: uppercase;
+            background: rgba(10, 26, 15, .8);
+            color: var(--green);
+            border: 1px solid rgba(62, 207, 110, .3);
+            backdrop-filter: blur(6px);
+        }
+
+        .album-body {
+            padding: 18px 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 8px
+        }
+
+        .album-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text);
+            line-height: 1.4
+        }
+
+        .album-loc {
+            font-size: 12px;
+            color: var(--muted);
+            display: flex;
+            align-items: center;
+            gap: 5px
+        }
+
+        .album-desc {
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.6;
+            flex: 1;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden
+        }
+
+        .album-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 20px;
+            border-top: 1px solid var(--border)
+        }
+
+        .album-stats {
+            display: flex;
+            gap: 14px;
+            font-size: 12px;
+            color: var(--subtle)
+        }
+
+        .album-stat {
+            display: flex;
+            align-items: center;
+            gap: 4px
+        }
+
+        .album-view-btn {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--green);
+            background: none;
+            border: 1.5px solid rgba(62, 207, 110, .25);
+            border-radius: 100px;
+            padding: 5px 12px;
+            cursor: pointer;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            transition: all .2s
+        }
+
+        .album-view-btn:hover {
+            background: var(--green-faint);
+            border-color: rgba(62, 207, 110, .5)
+        }
+
+        /* LIGHTBOX */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .85);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .lightbox.open {
+            display: flex
+        }
+
+        .lb-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            animation: popIn .3s ease;
+        }
+
+        @keyframes popIn {
+            from {
+                transform: scale(.92);
+                opacity: 0
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1
+            }
+        }
+
+        .lb-img {
+            height: 320px;
+            overflow: hidden;
+            position: relative;
+            background: linear-gradient(135deg, #1a3d22, #0d2015);
+            flex-shrink: 0
+        }
+
+        .lb-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+
+        .lb-img .lb-emoji {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 100px
+        }
+
+        .lb-close {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(10, 26, 15, .7);
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(6px);
+            transition: all .2s;
+            z-index: 1
+        }
+
+        .lb-close:hover {
+            background: rgba(220, 60, 60, .3);
+            border-color: rgba(220, 60, 60, .4)
+        }
+
+        .lb-body {
+            padding: 28px;
+            overflow-y: auto;
+            flex: 1
+        }
+
+        .lb-cat {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--green);
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            margin-bottom: 8px
+        }
+
+        .lb-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 12px;
+            line-height: 1.3
+        }
+
+        .lb-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            font-size: 13px;
+            color: var(--muted);
+            margin-bottom: 16px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border)
+        }
+
+        .lb-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 6px
+        }
+
+        .lb-desc {
+            font-size: 14px;
+            color: var(--muted);
+            line-height: 1.8
+        }
+
+        .lb-stats {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border)
+        }
+
+        .lb-stat-item {
+            text-align: center
+        }
+
+        .lb-stat-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--green)
+        }
+
+        .lb-stat-label {
+            font-size: 11px;
+            color: var(--subtle);
+            margin-top: 2px;
+            text-transform: uppercase;
+            letter-spacing: .05em
+        }
+
+        .lb-nav {
+            display: flex;
+            gap: 8px;
+            margin-top: 20px
+        }
+
+        .lb-nav-btn {
+            padding: 9px 20px;
+            border-radius: 100px;
+            border: 1.5px solid var(--border);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            background: transparent;
+            color: var(--muted);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            transition: all .2s
+        }
+
+        .lb-nav-btn:hover {
+            border-color: rgba(62, 207, 110, .3);
+            color: var(--green)
+        }
+
+        .lb-nav-btn.primary {
+            background: var(--green);
+            color: #0a1a0f;
+            border-color: var(--green)
+        }
+
+        .lb-nav-btn.primary:hover {
+            background: #4fda7e
+        }
+
+        /* FLOATING BACK TO TOP */
+        #back-top {
+            position: fixed;
+            bottom: 28px;
+            right: 24px;
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: var(--green);
+            border: none;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: #0a1a0f;
+            box-shadow: 0 6px 20px rgba(62, 207, 110, .3);
+            transition: all .2s;
+            z-index: 90;
+        }
+
+        #back-top.show {
+            display: flex
+        }
+
+        #back-top:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 28px rgba(62, 207, 110, .4)
+        }
+
+        /* LOAD MORE */
+        .load-more-wrap {
+            text-align: center;
+            margin-top: 40px;
+            padding-bottom: 20px
+        }
+
+        .btn-load {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 32px;
+            border-radius: 100px;
+            background: transparent;
+            border: 1.5px solid var(--border);
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            transition: all .25s;
+        }
+
+        .btn-load:hover {
+            border-color: rgba(62, 207, 110, .4);
+            color: var(--green);
+            background: var(--green-faint)
+        }
+
+        /* ANIMATION */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity .7s ease, transform .7s ease
+        }
+
+        .fade-up.show {
+            opacity: 1;
+            transform: none
+        }
+
+        /* EMPTY STATE */
+        .empty-state {
+            text-align: center;
+            padding: 80px 20px;
+            color: var(--muted)
+        }
+
+        .empty-icon {
+            font-size: 56px;
+            margin-bottom: 16px
+        }
+
+        footer {
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            padding: 32px 24px;
+            text-align: center
+        }
+
+        footer p {
+            font-size: 12px;
+            color: var(--subtle)
+        }
+
+        footer a {
+            color: var(--green);
+            text-decoration: none;
+            font-weight: 600
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <div class="nav-inner">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">🌿</div>
+                <span class="logo-text">Teens<span>GoGreen</span></span>
+            </a>
+            <div style="display:flex;align-items:center;gap:10px">
+                <span class="badge">📸 Album Aksi</span>
+                <a href="index.html" class="nav-back">← Kembali</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <div class="hero">
+        <div class="hero-glow"></div>
+        <div style="position:relative">
+            <span class="badge fade-up show">🌍 Aksi Nyata di Seluruh Indonesia</span>
+            <h1 class="hero-title fade-up show" style="animation-delay:.1s">
+                Jejak Hijau<br /><em>Generasi Pejuang Bumi</em>
+            </h1>
+            <p class="hero-sub fade-up show" style="animation-delay:.2s">
+                Dokumentasi aksi nyata ribuan remaja Indonesia — dari Sabang sampai Merauke — yang bergerak bersama
+                untuk bumi yang lebih hijau.
+            </p>
+        </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-bar fade-up show" style="animation-delay:.3s">
+        <div class="stat-cell">
+            <div class="stat-num">48</div>
+            <div class="stat-label">Total Aksi</div>
+        </div>
+        <div class="stat-cell">
+            <div class="stat-num">27</div>
+            <div class="stat-label">Kota</div>
+        </div>
+        <div class="stat-cell">
+            <div class="stat-num">12.400+</div>
+            <div class="stat-label">Relawan</div>
+        </div>
+        <div class="stat-cell">
+            <div class="stat-num">34</div>
+            <div class="stat-label">Ton Sampah</div>
+        </div>
+    </div>
+
+    <!-- FILTER -->
+    <div class="filter-section fade-up show" style="animation-delay:.35s">
+        <div class="filter-row">
+            <span class="filter-label">Filter:</span>
+            <button class="filter-chip active" onclick="filterAlbum('semua',this)">Semua</button>
+            <button class="filter-chip" onclick="filterAlbum('tanam',this)">🌳 Tanam Pohon</button>
+            <button class="filter-chip" onclick="filterAlbum('laut',this)">🌊 Jaga Laut</button>
+            <button class="filter-chip" onclick="filterAlbum('daur',this)">♻️ Daur Ulang</button>
+            <button class="filter-chip" onclick="filterAlbum('energi',this)">⚡ Energi Bersih</button>
+            <button class="filter-chip" onclick="filterAlbum('kampanye',this)">📣 Kampanye</button>
+            <div class="search-wrap">
+                <span class="search-icon">🔍</span>
+                <input type="text" class="search-input" placeholder="Cari aksi..." oninput="searchAlbum(this.value)"
+                    id="search-box" />
+            </div>
+        </div>
+    </div>
+
+    <!-- FEATURED -->
+    <div class="featured-section fade-up show" style="animation-delay:.4s">
+        <div class="section-title">⭐ Aksi Pilihan Editor</div>
+        <div class="featured-grid">
+            <div class="feat-card feat-main" onclick="openLightbox(0)">
+                <div class="feat-img-wrap">
+                    <img src="menanam.jpg"
+                        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+                        alt="Tanam Pohon">
+                    <div class="feat-emoji" style="display:none">🌳</div>
+                </div>
+                <div class="feat-overlay">
+                    <div class="feat-category">🌳 Tanam Pohon</div>
+                    <div class="feat-title">Gerakan Tanam 10.000 Pohon — Jawa Barat</div>
+                    <div class="feat-meta">
+                        <span>📍 Bandung Raya</span>
+                        <span class="feat-dot"></span>
+                        <span>Maret 2025</span>
+                        <span class="feat-dot"></span>
+                        <span>🌿 3.200 relawan</span>
+                    </div>
+                </div>
+            </div>
+            <div class="feat-card" onclick="openLightbox(1)">
+                <div class="feat-img-wrap" style="min-height:0">
+                    <img src="bersih.jpg"
+                        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+                        alt="Bersih Pantai">
+                    <div class="feat-emoji" style="display:none;min-height:140px;font-size:48px">🏖️</div>
+                </div>
+                <div class="feat-overlay">
+                    <div class="feat-category">🌊 Jaga Laut</div>
+                    <div class="feat-title">Bersih Pantai Kuta — Bali</div>
+                    <div class="feat-meta"><span>📍 Bali</span><span class="feat-dot"></span><span>Maret 2025</span>
+                    </div>
+                </div>
+            </div>
+            <div class="feat-card" onclick="openLightbox(2)">
+                <div class="feat-img-wrap" style="min-height:0">
+                    <img src="gr.jpg" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+                        alt="Green Fest">
+                    <div class="feat-emoji" style="display:none;min-height:140px;font-size:48px">🌱</div>
+                </div>
+                <div class="feat-overlay">
+                    <div class="feat-category">📣 Kampanye</div>
+                    <div class="feat-title">Green Campus Fest — Bandung</div>
+                    <div class="feat-meta"><span>📍 Bandung</span><span class="feat-dot"></span><span>Jan 2025</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ALBUM GRID -->
+    <div class="grid-section">
+        <div class="section-title">📸 Semua Dokumentasi Aksi</div>
+        <div class="album-grid" id="album-grid"></div>
+        <div class="load-more-wrap" id="load-more-wrap">
+            <button class="btn-load" onclick="loadMore()">🌿 Muat Lebih Banyak</button>
+        </div>
+    </div>
+
+    <!-- LIGHTBOX -->
+    <div class="lightbox" id="lightbox" onclick="closeLightboxOutside(event)">
+        <div class="lb-box">
+            <div class="lb-img" id="lb-img">
+                <button class="lb-close" onclick="closeLightbox()">✕</button>
+            </div>
+            <div class="lb-body">
+                <div class="lb-cat" id="lb-cat"></div>
+                <div class="lb-title" id="lb-title"></div>
+                <div class="lb-meta" id="lb-meta"></div>
+                <div class="lb-desc" id="lb-desc"></div>
+                <div class="lb-stats" id="lb-stats"></div>
+                <div class="lb-nav">
+                    <button class="lb-nav-btn" onclick="prevItem()">← Sebelumnya</button>
+                    <button class="lb-nav-btn" onclick="nextItem()">Berikutnya →</button>
+                    <button class="lb-nav-btn primary" onclick="closeLightbox()">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+    <footer>
+        <p>© 2025 <a href="index.html">TeensGoGreen Indonesia</a> — Dokumentasi Aksi Nyata Remaja Hijau 🌿</p>
+    </footer>
+
+    <script>
+        // ============================================================
+        // DATA AKSI
+        // ============================================================
+        const AKSI = [
+            {
+                id: 0, cat: 'tanam', catLabel: '🌳 Tanam Pohon',
+                title: 'Gerakan Tanam 10.000 Pohon — Jawa Barat',
+                loc: 'Bandung Raya, Jawa Barat', date: 'Maret 2025',
+                emoji: '🌳', img: 'menanam.jpg',
+                desc: 'Ribuan pelajar dari Bandung, Cimahi, dan Kabupaten Bandung bersatu menanam 10.000 bibit pohon di kawasan hutan lindung Gunung Manglayang. Program ini merupakan bagian dari inisiatif Green Campus Jawa Barat yang bertujuan memulihkan kawasan kritis pegunungan.',
+                relawan: 3200, pohon: 10000, kota: 'Bandung',
+                tags: ['hutan', 'pohon', 'jawa barat']
+            },
+            {
+                id: 1, cat: 'laut', catLabel: '🌊 Jaga Laut',
+                title: 'Bersih Pantai Kuta — Bali',
+                loc: 'Pantai Kuta & Seminyak, Bali', date: 'Maret 2025',
+                emoji: '🏖️', img: 'bersih.jpg',
+                desc: '800 relawan remaja mengangkat 3,4 ton sampah dari Pantai Kuta dan Seminyak dalam satu hari aksi besar. Sampah dipilah dan diserahkan ke bank sampah lokal untuk didaur ulang. Aksi ini berhasil membersihkan sepanjang 4 km garis pantai.',
+                relawan: 800, sampah: '3,4 ton', kota: 'Bali',
+                tags: ['pantai', 'plastik', 'bali']
+            },
+            {
+                id: 2, cat: 'kampanye', catLabel: '📣 Kampanye',
+                title: 'Green Campus Fest 2025 — Bandung',
+                loc: 'Gedung Sate, Bandung', date: 'Januari 2025',
+                emoji: '🌱', img: 'gr.jpg',
+                desc: 'Festival lingkungan tahunan terbesar di Jawa Barat. Dihadiri 3.000+ pelajar dari 45 sekolah, menampilkan pameran karya daur ulang, lomba poster, talk show bersama aktivis muda, dan peluncuran resmi program Solar Youth Jawa Barat.',
+                relawan: 3000, sekolah: 45, kota: 'Bandung',
+                tags: ['festival', 'kampanye', 'bandung']
+            },
+            {
+                id: 3, cat: 'daur', catLabel: '♻️ Daur Ulang',
+                title: 'Workshop Ecobrick Surabaya',
+                loc: 'SMAN 5, Surabaya, Jawa Timur', date: 'Februari 2025',
+                emoji: '♻️', img: 'download.jpg',
+                desc: 'Workshop 2 hari intensif bersama 250 siswa SMP & SMA Surabaya. Peserta belajar membuat ecobrick, tas dari bungkus kopi bekas, dan pot dari botol plastik. Seluruh bahan diambil dari sampah yang dikumpulkan peserta sendiri dari lingkungan sekolah.',
+                relawan: 250, produk: 480, kota: 'Surabaya',
+                tags: ['ecobrick', 'workshop', 'surabaya']
+            },
+            {
+                id: 4, cat: 'tanam', catLabel: '🌳 Tanam Pohon',
+                title: 'Penghijauan Pesisir Mangrove — Makassar',
+                loc: 'Pantai Losari, Makassar, Sulawesi Selatan', date: 'April 2025',
+                emoji: '🌿',
+                desc: 'Program penanaman 2.000 bibit mangrove di pesisir Pantai Losari Makassar. Mangrove berperan vital dalam melindungi garis pantai dari abrasi sekaligus menjadi habitat penting bagi berbagai biota laut. Kegiatan ini melibatkan pelajar dan nelayan setempat.',
+                relawan: 450, pohon: 2000, kota: 'Makassar',
+                tags: ['mangrove', 'sulawesi', 'makassar']
+            },
+            {
+                id: 5, cat: 'laut', catLabel: '🌊 Jaga Laut',
+                title: 'Bersih Laut Raja Ampat',
+                loc: 'Raja Ampat, Papua Barat', date: 'April 2025',
+                emoji: '🐠',
+                desc: 'Ekspedisi bersih laut pertama TeensGoGreen ke Raja Ampat. 60 relawan muda melakukan penyelaman dan bersih pantai selama 3 hari di kepulauan dengan keanekaragaman hayati laut tertinggi di dunia. Total 1,2 ton sampah berhasil diangkat.',
+                relawan: 60, sampah: '1,2 ton', kota: 'Raja Ampat',
+                tags: ['laut', 'raja ampat', 'papua']
+            },
+            {
+                id: 6, cat: 'energi', catLabel: '⚡ Energi Bersih',
+                title: 'Solar Youth: Pameran Panel Surya Pelajar',
+                loc: 'Universitas Indonesia, Depok', date: 'Maret 2025',
+                emoji: '☀️',
+                desc: 'Pameran inovasi energi terbarukan oleh pelajar SMA se-Jabodetabek. 30 tim menampilkan prototipe panel surya, kincir angin mini, dan alat pengubah limbah menjadi energi. Juara pertama mendapat beasiswa riset senilai Rp 15 juta.',
+                relawan: 200, tim: 30, kota: 'Depok',
+                tags: ['solar', 'energi', 'inovasi']
+            },
+            {
+                id: 7, cat: 'kampanye', catLabel: '📣 Kampanye',
+                title: 'Green March — Hari Bumi Nasional',
+                loc: 'Bundaran HI, Jakarta Pusat', date: 'April 2025',
+                emoji: '🪧',
+                desc: 'Pawai damai ribuan remaja memperingati Hari Bumi Nasional di jantung kota Jakarta. Peserta membawa poster kreatif dan melakukan flash mob tarian lingkungan di Bundaran HI. Aksi ini berhasil menarik perhatian media nasional dan internasional.',
+                relawan: 4500, kota: 'Jakarta',
+                tags: ['hari bumi', 'jakarta', 'pawai']
+            },
+            {
+                id: 8, cat: 'daur', catLabel: '♻️ Daur Ulang',
+                title: 'Bank Sampah Sekolah — Yogyakarta',
+                loc: '12 Sekolah, Yogyakarta', date: 'Februari 2025',
+                emoji: '🏦',
+                desc: 'Peluncuran program bank sampah di 12 sekolah Yogyakarta. Dalam sebulan pertama, program ini berhasil mengumpulkan 8 ton sampah daur ulang yang dijual ke pengepul, menghasilkan dana operasional sekolah sekaligus mengajarkan nilai ekonomi dari sampah.',
+                relawan: 1200, sekolah: 12, kota: 'Yogyakarta',
+                tags: ['bank sampah', 'yogyakarta', 'sekolah']
+            },
+            {
+                id: 9, cat: 'tanam', catLabel: '🌳 Tanam Pohon',
+                title: 'Rooftop Garden SMA — Medan',
+                loc: 'SMAN 1 Medan, Sumatera Utara', date: 'Januari 2025',
+                emoji: '🪴',
+                desc: 'Transformasi atap gedung sekolah menjadi kebun hijau seluas 500 m². Siswa menanam 300 jenis tanaman sayuran dan obat-obatan yang hasilnya digunakan untuk kantin sekolah. Program percontohan ini kini diadopsi oleh 8 sekolah lain di Medan.',
+                relawan: 180, tanaman: 300, kota: 'Medan',
+                tags: ['rooftop', 'medan', 'urban farming']
+            },
+            {
+                id: 10, cat: 'laut', catLabel: '🌊 Jaga Laut',
+                title: 'Coral Restoration — Lombok',
+                loc: 'Gili Trawangan, Lombok, NTB', date: 'Maret 2025',
+                emoji: '🪸',
+                desc: 'Program transplantasi terumbu karang pertama yang dipimpin oleh pelajar SMA di Lombok. Bersama peneliti dari universitas lokal, 40 pelajar berhasil menanam 500 fragmen karang di kawasan yang rusak akibat pemutihan karang. Ini bagian dari upaya pemulihan ekosistem laut Gili.',
+                relawan: 40, karang: 500, kota: 'Lombok',
+                tags: ['karang', 'lombok', 'laut']
+            },
+            {
+                id: 11, cat: 'energi', catLabel: '⚡ Energi Bersih',
+                title: 'Desa Terang — Elektrifikasi Energi Surya',
+                loc: 'Desa Wologai, Ende, NTT', date: 'Februari 2025',
+                emoji: '💡',
+                desc: 'Kolaborasi pelajar kota dan warga desa terpencil di NTT untuk memasang panel surya komunal. Tim relawan muda membantu instalasi 20 panel surya yang kini menerangi 45 rumah dan satu puskesmas. Desa ini sebelumnya tidak memiliki akses listrik.',
+                relawan: 35, rumah: 45, kota: 'Flores',
+                tags: ['ntt', 'desa', 'panel surya']
+            },
+        ];
+
+        let currentFilter = 'semua';
+        let currentSearch = '';
+        let visibleCount = 6;
+        let lightboxIdx = 0;
+
+        // ============================================================
+        // RENDER
+        // ============================================================
+        function getFiltered() {
+            return AKSI.filter(a => {
+                const matchCat = currentFilter === 'semua' || a.cat === currentFilter;
+                const q = currentSearch.toLowerCase();
+                const matchSearch = !q || a.title.toLowerCase().includes(q) || a.loc.toLowerCase().includes(q) || (a.tags || []).some(t => t.includes(q));
+                return matchCat && matchSearch;
+            });
+        }
+
+        function renderGrid() {
+            const filtered = getFiltered();
+            const grid = document.getElementById('album-grid');
+            const shown = filtered.slice(0, visibleCount);
+
+            if (shown.length === 0) {
+                grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1"><div class="empty-icon">🔍</div><p>Tidak ada aksi yang cocok.<br>Coba filter lain ya!</p></div>`;
+                document.getElementById('load-more-wrap').style.display = 'none';
+                return;
+            }
+
+            grid.innerHTML = shown.map((a, i) => `
+      <div class="album-card fade-up ${i < 6 ? 'show' : ''}" onclick="openLightbox(${a.id})" style="transition-delay:${(i % 3) * 0.06}s">
+        <div class="album-thumb">
+          ${a.img
+                    ? `<img src="${a.img}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="${a.title}">
+               <div class="card-emoji" style="display:none">${a.emoji}</div>`
+                    : `<div class="card-emoji">${a.emoji}</div>`
+                }
+          <div class="album-thumb-overlay"></div>
+          <div class="album-cat-tag">${a.catLabel}</div>
+        </div>
+        <div class="album-body">
+          <div class="album-title">${a.title}</div>
+          <div class="album-loc">📍 ${a.loc} &nbsp;·&nbsp; ${a.date}</div>
+          <div class="album-desc">${a.desc}</div>
+        </div>
+        <div class="album-footer">
+          <div class="album-stats">
+            <span class="album-stat">🌿 ${a.relawan?.toLocaleString('id-ID')} relawan</span>
+            ${a.pohon ? `<span class="album-stat">🌳 ${a.pohon.toLocaleString('id-ID')} pohon</span>` : ''}
+            ${a.sampah ? `<span class="album-stat">🗑️ ${a.sampah}</span>` : ''}
+          </div>
+          <button class="album-view-btn">Lihat →</button>
+        </div>
+      </div>
+    `).join('');
+
+            // fade-up trigger
+            setTimeout(() => {
+                document.querySelectorAll('.album-card:not(.show)').forEach(el => {
+                    const ob = new IntersectionObserver(ent => { if (ent[0].isIntersecting) { el.classList.add('show'); ob.disconnect() } });
+                    ob.observe(el);
+                });
+            }, 100);
+
+            document.getElementById('load-more-wrap').style.display = visibleCount >= filtered.length ? 'none' : 'block';
+        }
+
+        function filterAlbum(cat, btn) {
+            currentFilter = cat;
+            visibleCount = 6;
+            document.querySelectorAll('.filter-chip').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderGrid();
+        }
+
+        function searchAlbum(val) {
+            currentSearch = val;
+            visibleCount = 6;
+            renderGrid();
+        }
+
+        function loadMore() {
+            visibleCount += 6;
+            renderGrid();
+        }
+
+        // ============================================================
+        // LIGHTBOX
+        // ============================================================
+        function openLightbox(id) {
+            lightboxIdx = id;
+            showLightboxItem(id);
+            document.getElementById('lightbox').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function showLightboxItem(id) {
+            const a = AKSI.find(x => x.id === id);
+            if (!a) return;
+            lightboxIdx = id;
+
+            const imgWrap = document.getElementById('lb-img');
+            imgWrap.innerHTML = `<button class="lb-close" onclick="closeLightbox()">✕</button>`;
+            if (a.img) {
+                const img = document.createElement('img');
+                img.src = a.img;
+                img.alt = a.title;
+                img.onerror = () => { img.style.display = 'none'; const em = document.createElement('div'); em.className = 'lb-emoji'; em.textContent = a.emoji; imgWrap.appendChild(em); };
+                imgWrap.appendChild(img);
+            } else {
+                const em = document.createElement('div'); em.className = 'lb-emoji'; em.textContent = a.emoji; imgWrap.appendChild(em);
+            }
+
+            document.getElementById('lb-cat').textContent = a.catLabel;
+            document.getElementById('lb-title').textContent = a.title;
+            document.getElementById('lb-meta').innerHTML = `
+      <span class="lb-meta-item">📍 ${a.loc}</span>
+      <span class="lb-meta-item">📅 ${a.date}</span>
+      <span class="lb-meta-item">🌿 ${a.relawan?.toLocaleString('id-ID')} relawan</span>
+    `;
+            document.getElementById('lb-desc').textContent = a.desc;
+
+            let statsHtml = `<div class="lb-stat-item"><div class="lb-stat-num">${a.relawan?.toLocaleString('id-ID')}</div><div class="lb-stat-label">Relawan</div></div>`;
+            if (a.pohon) statsHtml += `<div class="lb-stat-item"><div class="lb-stat-num">${a.pohon.toLocaleString('id-ID')}</div><div class="lb-stat-label">Pohon</div></div>`;
+            if (a.sampah) statsHtml += `<div class="lb-stat-item"><div class="lb-stat-num">${a.sampah}</div><div class="lb-stat-label">Sampah</div></div>`;
+            if (a.sekolah) statsHtml += `<div class="lb-stat-item"><div class="lb-stat-num">${a.sekolah}</div><div class="lb-stat-label">Sekolah</div></div>`;
+            if (a.karang) statsHtml += `<div class="lb-stat-item"><div class="lb-stat-num">${a.karang}</div><div class="lb-stat-label">Fragmen Karang</div></div>`;
+            if (a.tim) statsHtml += `<div class="lb-stat-item"><div class="lb-stat-num">${a.tim}</div><div class="lb-stat-label">Tim</div></div>`;
+            if (a.rumah) statsHtml += `<div class="lb-stat-item"><div class="lb-stat-num">${a.rumah}</div><div class="lb-stat-label">Rumah</div></div>`;
+            document.getElementById('lb-stats').innerHTML = statsHtml;
+            document.querySelector('.lb-body').scrollTop = 0;
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        function closeLightboxOutside(e) {
+            if (e.target === document.getElementById('lightbox')) closeLightbox();
+        }
+
+        function prevItem() {
+            const idx = AKSI.findIndex(a => a.id === lightboxIdx);
+            const prev = AKSI[(idx - 1 + AKSI.length) % AKSI.length];
+            showLightboxItem(prev.id);
+        }
+
+        function nextItem() {
+            const idx = AKSI.findIndex(a => a.id === lightboxIdx);
+            const next = AKSI[(idx + 1) % AKSI.length];
+            showLightboxItem(next.id);
+        }
+
+        document.addEventListener('keydown', e => {
+            if (!document.getElementById('lightbox').classList.contains('open')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') prevItem();
+            if (e.key === 'ArrowRight') nextItem();
+        });
+
+        // BACK TO TOP
+        window.addEventListener('scroll', () => {
+            const btn = document.getElementById('back-top');
+            btn.classList.toggle('show', window.scrollY > 400);
+        });
+
+        // FADE UP OBSERVER
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('show'); });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.fade-up:not(.show)').forEach(el => observer.observe(el));
+
+        // INIT
+        renderGrid();
+    </script>
+</body>
+
+</html>
